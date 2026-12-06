@@ -92,8 +92,8 @@ HEAD = """<!doctype html>
   <link rel="apple-touch-icon" href="../assets/img/emblem-180.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261207">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261207">
+  <link rel="stylesheet" href="../assets/style.css?v=20261208">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261208">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -112,6 +112,7 @@ HEADER = """  <header class="b-header">
         <a href="../index.html#universo">Universo</a>
         <a href="../livro.html">Ler o livro</a>
         <a href="./index.html" class="is-active">Blog</a>
+        <a href="../nft.html">NFT</a>
       </nav>
     </div>
   </header>
@@ -126,6 +127,7 @@ FOOTER = """  <footer class="b-footer">
         <a href="../livro.html">Ler o livro</a>
         <a href="../assets/wolfrealm-a-origem.pdf" download>PDF</a>
         <a href="../llms.txt">llms.txt</a>
+        <a href="../nft.html">Coleção NFT</a>
         <a href="https://www.instagram.com/wolfrealm_" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.reddit.com/r/Wolfrealm/comments/1uifey1/wolfrealm_a_origem_cap%C3%ADtulo_1_dispon%C3%ADvel/" target="_blank" rel="noopener noreferrer">Reddit</a>
       </p>
@@ -359,6 +361,7 @@ def render_llms() -> str:
         "- [Ler o livro completo](https://realsociety.dev.br/livro.html): texto integral em HTML, com prólogo, 15 capítulos, fragmentos e epílogo.",
         "- [PDF do livro](https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf): download da obra completa em PDF.",
         "- [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.",
+        "- [Coleção NFT lobi-345](https://realsociety.dev.br/nft.html): 56 itens na rede Polygon com personagens, as Doze Coroas, as cidades e as relíquias do universo.",
         "",
         "## Portas de entrada por tema e gênero",
         "",
@@ -408,6 +411,7 @@ def render_sitemap() -> str:
     entries = [
         ("https://realsociety.dev.br/", "2026-12-06", "monthly", "1.0"),
         ("https://realsociety.dev.br/livro.html", "2026-12-06", "monthly", "0.9"),
+        ("https://realsociety.dev.br/nft.html", "2026-12-06", "monthly", "0.8"),
         ("https://realsociety.dev.br/blog/", "2026-12-06", "weekly", "0.9"),
     ]
     for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True):
@@ -438,7 +442,7 @@ def main() -> None:
     print(f"artigos: {len(ARTICLES)}")
     print(f"index: {BLOG / 'index.html'}")
     print(f"llms.txt: {SITE / 'llms.txt'}")
-    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 4} urls)")
+    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 5} urls)")
 
 
 if __name__ == "__main__":

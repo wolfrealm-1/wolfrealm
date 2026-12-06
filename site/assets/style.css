@@ -1920,3 +1920,119 @@ body.cursor-hover .cursor-dot { opacity: 0; }
 @media (max-width: 480px) {
   .reader-nav .icon-btn[data-font-size] { display: none; }
 }
+
+/* ==========================================================================
+   COLEÇÃO NFT
+   ========================================================================== */
+.nft-hero {
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nft-hero .section-title { max-width: 22ch; }
+.nft-hero p { max-width: 42rem; color: var(--paper-55); font-size: 1.02rem; line-height: 1.75; }
+.nft-hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+.nft-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2.6rem;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.nft-stat { padding: 1.1rem 1.2rem; background: var(--ink, #0a0a0a); }
+.nft-stat span { display: block; color: var(--smoke); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.nft-stat strong { display: block; margin-top: 0.45rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; color: var(--paper); }
+
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-top: 2.6rem;
+}
+.nft-card { display: flex; flex-direction: column; }
+.nft-media {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #07070a;
+}
+.nft-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.nft-media:hover img,
+.nft-media:focus-visible img { transform: scale(1.04); filter: saturate(1.08); }
+.nft-card h3 {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.nft-card p { margin: 0.3rem 0 0; color: var(--smoke); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.nft-card a.nft-opensea { color: var(--gold-dim); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.nft-card a.nft-opensea:hover { color: var(--gold-bright); }
+
+.nft-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2.4rem;
+}
+.nft-list h3 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.nft-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.nft-list li { color: var(--paper-55); font-size: 0.94rem; line-height: 1.5; }
+.nft-list li a { color: var(--paper); text-decoration: underline; text-decoration-color: var(--line-gold); text-underline-offset: 3px; }
+.nft-list li a:hover { color: var(--gold-bright); }
+
+/* bloco da home */
+.home-nft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: center;
+  margin-top: 2.6rem;
+}
+.home-nft-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.home-nft-strip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #07070a;
+}
+.home-nft-copy p { color: var(--paper-55); line-height: 1.75; }
+.home-nft-copy .btn { margin-top: 1.6rem; }
+
+@media (max-width: 900px) {
+  .nft-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-nft { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-nft-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-nft-strip img:nth-child(n+4) { display: none; }
+}
+.nft-card p.nft-note {
+  margin-top: 0.35rem;
+  color: var(--paper-55);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+}

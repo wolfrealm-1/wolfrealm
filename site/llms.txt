@@ -10,6 +10,7 @@ Idioma: português (pt-BR). Domínio canônico: https://realsociety.dev.br. Lice
 - [Ler o livro completo](https://realsociety.dev.br/livro.html): texto integral em HTML, com prólogo, 15 capítulos, fragmentos e epílogo.
 - [PDF do livro](https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf): download da obra completa em PDF.
 - [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.
+- [Coleção NFT lobi-345](https://realsociety.dev.br/nft.html): 56 itens na rede Polygon com personagens, as Doze Coroas, as cidades e as relíquias do universo.
 
 ## Portas de entrada por tema e gênero
 
