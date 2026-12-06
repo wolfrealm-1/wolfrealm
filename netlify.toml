@@ -1,0 +1,58 @@
+# WolfRealm — A Origem
+# Site estático (HTML/CSS/JS), sem build. A pasta publicada é `site/`.
+# Sem este arquivo o Netlify publica a raiz do repositório, onde não existe
+# index.html — e o deploy "passa" mas o site responde 404.
+
+[build]
+  publish = "site"
+
+# /livro responde com o livro.html (sem depender de configuração no painel)
+[[redirects]]
+  from = "/livro"
+  to = "/livro.html"
+  status = 200
+
+# ---------- Segurança ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# ---------- Cache ----------
+# Fontes têm hash no nome: podem ser cacheadas para sempre.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Imagens e PDF não têm hash no nome: cache curto.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Disposition = "inline"
+
+# CSS, JS e HTML sem hash: revalidar sempre para não servir versão antiga.
+[[headers]]
+  for = "/assets/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
