@@ -29,28 +29,30 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Imagens e PDF não têm hash no nome: cache curto.
+# Imagens são arte final e não mudam: cache de 1 ano.
+# Para trocar uma imagem sem esperar o cache, publique com outro nome de arquivo.
 [[headers]]
   for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/*.pdf"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=2592000"
     Content-Disposition = "inline"
 
-# CSS, JS e HTML sem hash: revalidar sempre para não servir versão antiga.
+# CSS e JS entram nas páginas com ?v=... — o cache longo é invalidado
+# trocando a versão no HTML (ver index.html, livro.html e tools/build_blog.py).
 [[headers]]
   for = "/assets/*.css"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/*.js"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*.html"

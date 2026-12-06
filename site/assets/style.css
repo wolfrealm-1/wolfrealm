@@ -59,11 +59,11 @@
   --paper: #ebeaea;
   --paper-70: rgba(235, 234, 234, 0.7);
   --paper-55: rgba(235, 234, 234, 0.55);
-  --paper-40: rgba(235, 234, 234, 0.4);
+  --paper-40: rgba(235, 234, 234, 0.5);
   --smoke: #8c8c8c;
   --gold: #c8a86b;
   --gold-bright: #e7cf9a;
-  --gold-dim: rgba(200, 168, 107, 0.55);
+  --gold-dim: rgba(200, 168, 107, 0.7);
   --line: rgba(235, 234, 234, 0.14);
   --line-soft: rgba(235, 234, 234, 0.08);
   --line-gold: rgba(200, 168, 107, 0.32);
@@ -1376,7 +1376,7 @@ body.cursor-hover .cursor-dot { opacity: 0; }
   font-size: 0.88rem;
   line-height: 1.7;
 }
-.footer-col h4 {
+.footer-col h3 {
   margin: 0 0 1.2rem;
   font-family: var(--font-mono);
   font-size: 0.58rem;

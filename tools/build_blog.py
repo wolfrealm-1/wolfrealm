@@ -79,13 +79,15 @@ HEAD = """<!doctype html>
   <meta property="og:title" content="{ogtitle}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{base}/assets/img/cover.png">
+  <meta property="og:image" content="{base}/assets/img/cover-1200.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{base}/assets/img/cover.png">
-  <link rel="icon" type="image/png" href="../assets/img/emblem.png">
-  <link rel="apple-touch-icon" href="../assets/img/emblem.png">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/blog.css">
+  <meta name="twitter:image" content="{base}/assets/img/cover-1200.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/emblem-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20261206">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261206">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -96,7 +98,7 @@ HEAD = """<!doctype html>
 HEADER = """  <header class="b-header">
     <div class="b-header-inner">
       <a class="brand" href="../index.html" aria-label="WolfRealm — início">
-        <img src="../assets/img/emblem.png" alt="" width="34" height="34">
+        <img src="../assets/img/emblem.webp" alt="" width="34" height="34" decoding="async">
         <span>Wolf<b>Realm</b></span>
       </a>
       <nav class="b-nav" aria-label="Navegação">
@@ -141,10 +143,10 @@ def article_jsonld(a: dict, url: str) -> str:
             "publisher": {
                 "@type": "Organization",
                 "name": "Realsociety",
-                "logo": {"@type": "ImageObject", "url": f"{BASE}/assets/img/emblem.png"},
+                "logo": {"@type": "ImageObject", "url": f"{BASE}/assets/img/emblem-180.png"},
             },
             "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-            "image": [f"{BASE}/assets/img/cover.png"],
+            "image": [f"{BASE}/assets/img/cover-1200.jpg"],
             "articleSection": CATEGORIES[a["category"]],
             "keywords": ", ".join(a["keywords"]),
         },
