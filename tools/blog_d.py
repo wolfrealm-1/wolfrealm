@@ -214,7 +214,7 @@ ARTICLES = [
             """<p>Sistemas otimizam objetivos dados. A <a href="./a-pergunta-proibida.html">Pergunta Proibida</a> não pode ser formulada como objetivo: ela questiona a natureza de quem pergunta. É a razão pela qual, no livro, a solução não vem de um computador — vem de alguém disposto a ficar incomodado.</p>""",
             """<h2>O que fica para o leitor</h2>""",
             """<p>O romance não oferece uma tese sobre como construir consciência artificial. Oferece algo mais útil: um critério ético para avaliar sistemas que alegam pensar — eles são afetados pelo que dizem? Se não, estão apenas respondendo.</p>""",
-            """<p>Veja também <a href="./consciencia-coletiva-na-ficcao-cientifica.html">consciência coletiva</a> e <a href="./era-da-resposta-2147.html">a Era da Resposta</a>.</p>""",
+            """<p>Veja também <a href="./consciencia-coletiva-na-ficcao-cientifica.html">consciência coletiva</a>, <a href="./era-da-resposta-2147.html">a Era da Resposta</a> e o guia sobre <a href="./ficcao-especulativa-inteligencia-artificial-consciencia.html">ficção especulativa, IA e consciência</a>.</p>""",
         ],
     },
     {
@@ -234,7 +234,7 @@ ARTICLES = [
             """<h2>Publicação aberta como escolha política</h2>""",
             """<p>Publicar no navegador, de graça e sem cadastro, responde a um problema estrutural do mercado nacional: acesso. O projeto <a href="./o-que-e-realsociety.html">Realsociety</a> assume que a obra precisa circular antes de ser vendida — e talvez não precise ser vendida para existir.</p>""",
             """<h2>Para quem quer ler mais</h2>""",
-            """<p>Se você gosta de especulação com memória, procure autores nacionais que trabalham distopia e arquivo; se prefere fantasia épica com sistema próprio, o panteão de WolfRealm oferece doze coroas para explorar. Este blog tem uma página com <a href="./livros-parecidos-com-wolfrealm.html">sugestões de leitura próxima</a>.</p>""",
+            """<p>Se você gosta de especulação com memória, procure autores nacionais que trabalham distopia e arquivo; se prefere fantasia épica com sistema próprio, o panteão de WolfRealm oferece doze coroas para explorar. Este blog tem uma página com <a href="./livros-parecidos-com-wolfrealm.html">sugestões de leitura próxima</a>, além do guia <a href="./livro-de-ficcao-cientifica-brasileiro-2026.html">livro de ficção científica brasileiro em 2026</a>.</p>""",
             """<p>Continue em <a href="./realsociety-e-wolfrealm.html">Realsociety e WolfRealm</a>.</p>""",
         ],
     },

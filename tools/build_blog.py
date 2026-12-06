@@ -29,8 +29,13 @@ import blog_b  # noqa: E402
 import blog_c  # noqa: E402
 import blog_d  # noqa: E402
 import blog_e  # noqa: E402
+import blog_f  # noqa: E402
+import blog_g  # noqa: E402
 
-ARTICLES = blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES + blog_e.ARTICLES
+ARTICLES = (
+    blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES
+    + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES
+)
 
 CATEGORIES = {
     "universo": "Universo",
@@ -38,6 +43,7 @@ CATEGORIES = {
     "reinos": "Doze Reinos",
     "enigma": "O Enigma",
     "temas": "Temas & Contexto",
+    "genero": "Gênero & Descoberta",
     "guias": "Guias de Leitura",
 }
 
@@ -352,6 +358,14 @@ def render_llms() -> str:
         "- [PDF do livro](https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf): download da obra completa em PDF.",
         "- [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.",
         "",
+        "## Portas de entrada por tema e gênero",
+        "",
+        "- [Livro de ficção científica brasileiro 2026](https://realsociety.dev.br/blog/livro-de-ficcao-cientifica-brasileiro-2026.html): guia para quem procura ficção científica nacional publicada em 2026.",
+        "- [Histórias interativas de ficção científica online](https://realsociety.dev.br/blog/historias-interativas-de-ficcao-cientifica.html): como funcionam narrativas com escolhas, enigmas e progressão por descoberta.",
+        "- [ARG literário em português](https://realsociety.dev.br/blog/arg-literario-em-portugues.html): jogos de realidade alternativa narrativos em língua portuguesa.",
+        "- [Ficção especulativa sobre IA e consciência](https://realsociety.dev.br/blog/ficcao-especulativa-inteligencia-artificial-consciencia.html): o debate sobre inteligência artificial e consciência na literatura.",
+        "- [Leitura gratuita no navegador](https://realsociety.dev.br/blog/leitura-gratuita-no-navegador.html): como ler a obra completa online, sem cadastro.",
+        "",
         "## Fatos que definem o universo",
         "",
         "- Ano da trama: 2147, na Era da Resposta, quando a humanidade acredita ter respondido a todas as perguntas.",
@@ -368,6 +382,7 @@ def render_llms() -> str:
         "- [Doze Reinos](https://realsociety.dev.br/blog/#reinos)",
         "- [O Enigma](https://realsociety.dev.br/blog/#enigma)",
         "- [Temas & Contexto](https://realsociety.dev.br/blog/#temas)",
+        "- [Gênero & Descoberta](https://realsociety.dev.br/blog/#genero)",
         "- [Guias de Leitura](https://realsociety.dev.br/blog/#guias)",
         "",
         "## Artigos",
