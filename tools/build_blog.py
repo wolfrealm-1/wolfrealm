@@ -31,13 +31,27 @@ import blog_d  # noqa: E402
 import blog_e  # noqa: E402
 import blog_f  # noqa: E402
 import blog_g  # noqa: E402
+import lore_common  # noqa: E402
+import lore_fc  # noqa: E402
+import lore_lendas  # noqa: E402
+import lore_mitologia  # noqa: E402
+import lore_simbolos  # noqa: E402
+
+LORE = lore_common.build(
+    lore_mitologia.ARTICLES + lore_lendas.ARTICLES
+    + lore_simbolos.ARTICLES + lore_fc.ARTICLES
+)
 
 ARTICLES = (
     blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES
-    + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES
+    + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES + LORE
 )
 
 CATEGORIES = {
+    "mitologia": "Mitologia dos Lobos",
+    "lendas": "Lendas & Folclore",
+    "simbolos": "Símbolos & Misticismo",
+    "fc": "Ficção Científica",
     "universo": "Universo",
     "personagens": "Personagens",
     "reinos": "Doze Reinos",
@@ -45,6 +59,13 @@ CATEGORIES = {
     "temas": "Temas & Contexto",
     "genero": "Gênero & Descoberta",
     "guias": "Guias de Leitura",
+}
+
+HUBS = lore_common.HUBS
+
+CATEGORIES_HREF = {
+    key: (f"./{HUBS[key][0]}.html" if key in HUBS else f"#{key}")
+    for key in CATEGORIES
 }
 
 
@@ -92,8 +113,8 @@ HEAD = """<!doctype html>
   <link rel="apple-touch-icon" href="../assets/img/emblem-180.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261209">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261209">
+  <link rel="stylesheet" href="../assets/style.css?v=20261210">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261210">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -124,6 +145,10 @@ FOOTER = """  <footer class="b-footer">
       <p class="b-footer-links">
         <a href="../index.html">Início</a>
         <a href="./index.html">Todos os artigos</a>
+        <a href="./mitologia-lobos.html">Mitologia</a>
+        <a href="./lendas-de-lobos.html">Lendas</a>
+        <a href="./simbolos-de-lobos.html">Símbolos</a>
+        <a href="./ficcao-cientifica-lobos.html">Ficção científica</a>
         <a href="../livro.html">Ler o livro</a>
         <a href="../assets/wolfrealm-a-origem.pdf" download>PDF</a>
         <a href="../llms.txt">llms.txt</a>
@@ -186,6 +211,100 @@ def article_jsonld(a: dict, url: str) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2)
 
 
+def hub_url(key: str) -> str:
+    return f"./{HUBS[key][0]}.html"
+
+
+def render_hub(key: str) -> str:
+    slug, label, desc = HUBS[key]
+    url = f"{BASE}/blog/{slug}.html"
+    items = [a for a in ARTICLES if a["category"] == key]
+    cards = "\n".join(
+        f"""        <li class="b-card">
+          <a href="./{a['slug']}.html">
+            <span class="b-card-cat">{label}</span>
+            <h3>{esc(a['title'])}</h3>
+            <p>{esc(a['desc'])}</p>
+            <span class="b-card-meta">{pretty_date(a['date'])} · {reading_time(a['body'])} min</span>
+          </a>
+        </li>"""
+        for a in items
+    )
+    others = "\n".join(
+        f'        <a href="./{HUBS[k][0]}.html">{HUBS[k][1]}</a>'
+        for k in HUBS if k != key
+    )
+    jsonld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": label,
+            "description": desc,
+            "url": url,
+            "inLanguage": "pt-BR",
+            "isPartOf": {"@type": "Blog", "name": "Blog WolfRealm", "url": f"{BASE}/blog/"},
+            "hasPart": [
+                {"@type": "Article", "headline": a["title"], "url": f"{BASE}/blog/{a['slug']}.html"}
+                for a in items[:40]
+            ],
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+    return (
+        HEAD.format(
+            title=f"{label} — dossiê do lobo no blog WolfRealm",
+            desc=desc,
+            url=url,
+            ogtype="website",
+            ogtitle=label,
+            author=AUTHOR,
+            base=BASE,
+            extra="",
+            jsonld=jsonld,
+        )
+        + HEADER
+        + f"""
+  <main class="b-main">
+    <article class="b-article">
+      <nav class="b-crumbs" aria-label="Trilha de navegação">
+        <a href="../index.html">Início</a> <span>/</span> <a href="./index.html">Blog</a> <span>/</span> <span>{label}</span>
+      </nav>
+      <p class="b-kicker">Dossiê · {len(items)} artigos</p>
+      <h1>{label}</h1>
+      <p class="b-lede">{desc} Cada artigo é autônomo, mas o conjunto forma um mapa — e todos apontam para a obra que originou o universo.</p>
+
+      <div class="b-body">
+        <p>Este dossiê reúne o material que sustenta o imaginário de <strong>WolfRealm — A Origem</strong>: o lobo como figura mitológica, personagem de lenda, símbolo e problema de ficção científica. A leitura pode ser feita em qualquer ordem.</p>
+        <p>Se você chegou aqui por uma busca pontual, comece pelo artigo que interessa e siga pelos links do fim de cada texto. Se quer o panorama, leia em sequência: começa na tradição oral e termina em 2147.</p>
+        <p>Outros dossiês do blog:
+{others}
+        </p>
+      </div>
+
+      <section class="b-group">
+        <h2>Todos os artigos <small>{len(items)} textos</small></h2>
+        <ul class="b-grid">
+{cards}
+        </ul>
+      </section>
+
+      <aside class="b-cta">
+        <p class="b-cta-kicker">A obra por trás do dossiê</p>
+        <h2>WolfRealm — A Origem</h2>
+        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador ou em PDF.</p>
+        <p class="b-cta-actions">
+          <a class="b-btn" href="../livro.html">Ler o livro agora →</a>
+          <a class="b-btn b-btn--ghost" href="../assets/wolfrealm-a-origem.pdf" download>Baixar PDF</a>
+        </p>
+      </aside>
+    </article>
+  </main>
+"""
+        + FOOTER.format(author=AUTHOR)
+    )
+
+
 def related_for(a: dict) -> list[dict]:
     if a.get("related"):
         by_slug = {x["slug"]: x for x in ARTICLES}
@@ -197,7 +316,17 @@ def related_for(a: dict) -> list[dict]:
 
 def render_article(a: dict) -> str:
     url = f"{BASE}/blog/{a['slug']}.html"
-    body = "\n".join("      " + block for block in a["body"])
+    body_blocks = list(a["body"])
+    if a.get("image"):
+        fig = (
+            f'<figure class="b-figure"><img src="../assets/img/{a["image"]}-1200.webp" '
+            f'srcset="../assets/img/{a["image"]}-640.webp 640w, ../assets/img/{a["image"]}-1200.webp 1200w" '
+            f'sizes="(max-width: 720px) 100vw, 720px" width="1200" height="675" loading="lazy" '
+            f'decoding="async" alt="{esc(a["image_alt"])}">'
+            f'<figcaption>{esc(a["image_alt"])}. Arte do universo de WolfRealm.</figcaption></figure>'
+        )
+        body_blocks.insert(1, fig)
+    body = "\n".join("      " + block for block in body_blocks)
     faq_html = ""
     if a.get("faq"):
         items = "\n".join(
@@ -231,7 +360,7 @@ def render_article(a: dict) -> str:
   <main class="b-main">
     <article class="b-article">
       <nav class="b-crumbs" aria-label="Trilha de navegação">
-        <a href="../index.html">Início</a> <span>/</span> <a href="./index.html">Blog</a> <span>/</span> <span>{CATEGORIES[a['category']]}</span>
+        <a href="../index.html">Início</a> <span>/</span> <a href="./index.html">Blog</a> <span>/</span> <a href="{CATEGORIES_HREF[a['category']]}">{CATEGORIES[a['category']]}</a>
       </nav>
       <p class="b-kicker">{CATEGORIES[a['category']]} · {pretty_date(a['date'])} · {reading_time(a['body'])} min de leitura</p>
       <h1>{esc(a['title'])}</h1>
@@ -313,7 +442,7 @@ def render_index() -> str:
         )
 
     chips = "\n".join(
-        f'        <a href="#{key}">{label}</a>' for key, label in CATEGORIES.items()
+        f'        <a href="{CATEGORIES_HREF[key]}">{label}</a>' for key, label in CATEGORIES.items()
     )
 
     return (
@@ -414,6 +543,8 @@ def render_sitemap() -> str:
         ("https://realsociety.dev.br/nft.html", "2026-12-06", "monthly", "0.8"),
         ("https://realsociety.dev.br/blog/", "2026-12-06", "weekly", "0.9"),
     ]
+    for key in HUBS:
+        entries.append((f"https://realsociety.dev.br/blog/{HUBS[key][0]}.html", "2026-12-07", "weekly", "0.8"))
     for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True):
         entries.append((f"https://realsociety.dev.br/blog/{a['slug']}.html", a["date"], "monthly", "0.7"))
     entries.append(("https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf", "2026-12-06", "yearly", "0.6"))
@@ -434,6 +565,8 @@ def main() -> None:
     ARTICLES.sort(key=lambda x: x["date"], reverse=True)
 
     (BLOG / "index.html").write_text(render_index(), encoding="utf-8")
+    for key in HUBS:
+        (BLOG / f"{HUBS[key][0]}.html").write_text(render_hub(key), encoding="utf-8")
     for a in ARTICLES:
         (BLOG / f"{a['slug']}.html").write_text(render_article(a), encoding="utf-8")
     (SITE / "llms.txt").write_text(render_llms(), encoding="utf-8")
@@ -442,7 +575,8 @@ def main() -> None:
     print(f"artigos: {len(ARTICLES)}")
     print(f"index: {BLOG / 'index.html'}")
     print(f"llms.txt: {SITE / 'llms.txt'}")
-    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 5} urls)")
+    print(f"hubs: {len(HUBS)}")
+    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 5 + len(HUBS)} urls)")
 
 
 if __name__ == "__main__":

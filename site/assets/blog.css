@@ -235,6 +235,26 @@ body.blog {
 }
 .b-body a { text-decoration: underline; text-underline-offset: .18em; }
 
+/* Imagens de abertura dos dossiês de lore */
+.b-figure {
+  margin: 0 0 1.9rem;
+}
+.b-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--ink-soft);
+}
+.b-figure figcaption {
+  margin-top: .6rem;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--paper-50);
+  letter-spacing: .01em;
+}
+
 .b-faq { margin-top: 2.6rem; }
 .b-faq h2 {
   font-family: var(--font-display);
