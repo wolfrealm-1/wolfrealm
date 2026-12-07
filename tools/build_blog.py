@@ -92,8 +92,8 @@ HEAD = """<!doctype html>
   <link rel="apple-touch-icon" href="../assets/img/emblem-180.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261208">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261208">
+  <link rel="stylesheet" href="../assets/style.css?v=20261209">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261209">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
