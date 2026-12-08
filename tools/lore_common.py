@@ -12,6 +12,9 @@ import hashlib
 import re
 import unicodedata
 from datetime import date, timedelta
+from pathlib import Path
+
+MYTH = Path(__file__).resolve().parent.parent / "site" / "assets" / "img" / "myth"
 
 HUBS = {
     "mitologia": ("mitologia-lobos", "Mitologia dos Lobos",
@@ -189,7 +192,13 @@ def _pick(options, slug: str, salt: str = "") -> str:
     return options[int(h[:8], 16) % len(options)]
 
 
-def T(cat, title, ctx, desc, kws, f1, f2, f3, f4, angle):
+def T(cat, title, ctx, desc, kws, f1, f2, f3, f4, angle, alt=None):
+    """Monta um verbete.
+
+    Quando `alt` é informado, o artigo recebe uma arte própria, guardada em
+    assets/img/myth/<slug>-1200.webp, e usa a descrição dada como texto
+    alternativo. Sem `alt`, o verbete continua usando as doze artes temáticas.
+    """
     return {
         "cat": cat,
         "title": title,
@@ -198,6 +207,7 @@ def T(cat, title, ctx, desc, kws, f1, f2, f3, f4, angle):
         "kws": [k.strip() for k in kws.split(",") if k.strip()],
         "facts": [f1, f2, f3, f4],
         "angle": angle,
+        "alt": alt,
     }
 
 
@@ -223,7 +233,13 @@ def build(entries):
                 seen.add(s)
                 rel.append(s)
 
-        img = IMAGES[cat][i % len(IMAGES[cat])]
+        own = MYTH / f"{slug}-1200.webp"
+        if own.exists():
+            img = slug
+            alt = e.get("alt") or f"Ilustração do artigo {e['title']}"
+        else:
+            img = IMAGES[cat][i % len(IMAGES[cat])]
+            alt = IMAGE_ALT[img]
         t2 = e["title"].split(":")[0].strip()
         words = len(e["title"].split())
         seo = e["title"] if words <= 9 else " ".join(e["title"].split()[:9])
@@ -255,6 +271,6 @@ def build(entries):
             "body": body,
             "related": rel,
             "image": f"myth/{img}",
-            "image_alt": IMAGE_ALT[img],
+            "image_alt": alt,
         })
     return out

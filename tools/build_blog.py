@@ -35,11 +35,13 @@ import lore_common  # noqa: E402
 import lore_fc  # noqa: E402
 import lore_lendas  # noqa: E402
 import lore_mitologia  # noqa: E402
+import lore_obscuro  # noqa: E402
 import lore_simbolos  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
     + lore_simbolos.ARTICLES + lore_fc.ARTICLES
+    + lore_obscuro.ARTICLES
 )
 
 ARTICLES = (
@@ -323,7 +325,7 @@ def render_article(a: dict) -> str:
             f'srcset="../assets/img/{a["image"]}-640.webp 640w, ../assets/img/{a["image"]}-1200.webp 1200w" '
             f'sizes="(max-width: 720px) 100vw, 720px" width="1200" height="675" loading="lazy" '
             f'decoding="async" alt="{esc(a["image_alt"])}">'
-            f'<figcaption>{esc(a["image_alt"])}. Arte do universo de WolfRealm.</figcaption></figure>'
+            '<figcaption>Arte do universo de WolfRealm — A Origem.</figcaption></figure>'
         )
         body_blocks.insert(1, fig)
     body = "\n".join("      " + block for block in body_blocks)
