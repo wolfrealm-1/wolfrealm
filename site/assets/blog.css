@@ -49,6 +49,8 @@ body.blog {
 .b-nav a { color: var(--paper-70); letter-spacing: .04em; text-transform: uppercase; font-size: .74rem; }
 .b-nav a:hover, .b-nav a.is-active { color: var(--gold-bright); text-decoration: none; }
 
+.b-nav-cta { padding: .55rem .95rem; font-size: .68rem; white-space: nowrap; }
+
 /* Layout ------------------------------------------------------------------ */
 .b-main {
   max-width: 78rem;

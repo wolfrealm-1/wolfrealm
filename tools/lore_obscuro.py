@@ -14,7 +14,7 @@ T("mitologia", "Sigmund e Sinfjötli: as peles de lobo que não saíam", "Völsu
   "Pai e filho encontram duas peles de lobo numa cabana e ficam presos nelas por dez dias. A história é uma das cenas de licantropia mais estranhas das sagas.",
   "sigmund e sinfjotli, volsunga saga, peles de lobo, licantropia nordica",
   "Sigmund e o filho Sinfjötli encontram numa casa duas peles de lobo que pertenciam a dois príncipes enfeitiçados. Vestem as peles e passam a agir como lobos, entendendo a língua dos animais.",
-  "As peles não saem, e o texto fixa um prazo: dez noites. O detalhe importa porque a licantropia deixa de ser destino e viraTurno — um estado com horário de saída, o que a aproxima de outras tradições europeias.",
+  "As peles não saem, e o texto fixa um prazo: dez noites. O detalhe importa porque a licantropia deixa de ser destino e vira turno — um estado com horário de saída, o que a aproxima de outras tradições europeias.",
   "Pai e filho combinam uma regra: cada um só pode enfrentar até sete homens sozinho. Sinfjötli, mais impaciente, mata onze, e a quebra do acordo é o motor do episódio.",
   "Sigmund ataca o filho em forma de lobo e o fere no pescoço. Um corvo traz uma folha que cura a ferida, e as peles são queimadas depois. A cena termina com um rito de descarte do objeto mágico.",
   "A saga trata a pele como roupa e como feitiço ao mesmo tempo, o que resume a lógica do lobisomem medieval: não é o corpo que muda, é o que se veste."),

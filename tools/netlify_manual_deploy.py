@@ -87,15 +87,23 @@ def main():
         rel = os.path.relpath(full, publish).replace(os.sep, "/")
         with open(full, "rb") as fh:
             data = fh.read()
-        r = urllib.request.Request(
-            f"{API}/deploys/{deploy_id}/files/{urllib.parse.quote(rel)}",
-            data=data,
-            method="PUT",
-        )
-        r.add_header("Authorization", "Bearer " + token())
-        r.add_header("Content-Type", "application/octet-stream")
-        with urllib.request.urlopen(r, timeout=180):
-            pass
+        for attempt in range(1, 6):
+            r = urllib.request.Request(
+                f"{API}/deploys/{deploy_id}/files/{urllib.parse.quote(rel)}",
+                data=data,
+                method="PUT",
+            )
+            r.add_header("Authorization", "Bearer " + token())
+            r.add_header("Content-Type", "application/octet-stream")
+            try:
+                with urllib.request.urlopen(r, timeout=180):
+                    pass
+                break
+            except (urllib.error.URLError, OSError) as err:
+                if attempt == 5:
+                    raise
+                print(f"  falhou {rel} ({err}); tentativa {attempt + 1}")
+                time.sleep(3 * attempt)
         if i % 50 == 0 or i == len(required):
             print(f"  {i}/{len(required)}")
 

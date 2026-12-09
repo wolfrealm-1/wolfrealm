@@ -116,7 +116,7 @@ HEAD = """<!doctype html>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css?v=20261210">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261210">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261211">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -133,10 +133,10 @@ HEADER = """  <header class="b-header">
       <nav class="b-nav" aria-label="Navegação">
         <a href="../index.html">Início</a>
         <a href="../index.html#universo">Universo</a>
-        <a href="../livro.html">Ler o livro</a>
         <a href="./index.html" class="is-active">Blog</a>
         <a href="../nft.html">NFT</a>
       </nav>
+      <a class="b-btn b-nav-cta" href="../livro.html">Ler o livro</a>
     </div>
   </header>
 """
@@ -152,7 +152,6 @@ FOOTER = """  <footer class="b-footer">
         <a href="./simbolos-de-lobos.html">Símbolos</a>
         <a href="./ficcao-cientifica-lobos.html">Ficção científica</a>
         <a href="../livro.html">Ler o livro</a>
-        <a href="../assets/wolfrealm-a-origem.pdf" download>PDF</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../nft.html">Coleção NFT</a>
         <a href="https://www.instagram.com/wolfrealm_" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -294,10 +293,9 @@ def render_hub(key: str) -> str:
       <aside class="b-cta">
         <p class="b-cta-kicker">A obra por trás do dossiê</p>
         <h2>WolfRealm — A Origem</h2>
-        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador ou em PDF.</p>
+        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador, sem cadastro.</p>
         <p class="b-cta-actions">
           <a class="b-btn" href="../livro.html">Ler o livro agora →</a>
-          <a class="b-btn b-btn--ghost" href="../assets/wolfrealm-a-origem.pdf" download>Baixar PDF</a>
         </p>
       </aside>
     </article>
@@ -375,10 +373,9 @@ def render_article(a: dict) -> str:
       <aside class="b-cta">
         <p class="b-cta-kicker">Leia a obra completa</p>
         <h2>WolfRealm — A Origem</h2>
-        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador ou em PDF.</p>
+        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador, sem cadastro.</p>
         <p class="b-cta-actions">
           <a class="b-btn" href="../livro.html">Ler o livro agora →</a>
-          <a class="b-btn b-btn--ghost" href="../assets/wolfrealm-a-origem.pdf" download>Baixar PDF</a>
         </p>
       </aside>
 
@@ -490,7 +487,6 @@ def render_llms() -> str:
         "",
         "- [Início](https://realsociety.dev.br/): apresentação do livro, sinopse, personagens e sinopse dos capítulos.",
         "- [Ler o livro completo](https://realsociety.dev.br/livro.html): texto integral em HTML, com prólogo, 15 capítulos, fragmentos e epílogo.",
-        "- [PDF do livro](https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf): download da obra completa em PDF.",
         "- [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.",
         "- [Coleção NFT lobi-345](https://realsociety.dev.br/nft.html): 56 itens na rede Polygon com personagens, as Doze Coroas, as cidades e as relíquias do universo.",
         "",
@@ -549,7 +545,6 @@ def render_sitemap() -> str:
         entries.append((f"https://realsociety.dev.br/blog/{HUBS[key][0]}.html", "2026-12-07", "weekly", "0.8"))
     for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True):
         entries.append((f"https://realsociety.dev.br/blog/{a['slug']}.html", a["date"], "monthly", "0.7"))
-    entries.append(("https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf", "2026-12-06", "yearly", "0.6"))
     rows = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{mod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
         for loc, mod, freq, prio in entries

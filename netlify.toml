@@ -36,12 +36,6 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-[[headers]]
-  for = "/assets/*.pdf"
-  [headers.values]
-    Cache-Control = "public, max-age=2592000"
-    Content-Disposition = "inline"
-
 # CSS e JS entram nas páginas com ?v=... — o cache longo é invalidado
 # trocando a versão no HTML (ver index.html, livro.html e tools/build_blog.py).
 [[headers]]

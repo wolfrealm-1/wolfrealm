@@ -19,7 +19,7 @@ ARTICLES = [
             """<h2>Por que se chama WolfRealm</h2>""",
             """<p>“Realm” é reino; “Wolf”, lobo. O nome funciona em dois registros ao mesmo tempo: é o título de um reino fantástico que seis coroas disputam, e é a descrição de um território mental — o espaço onde uma consciência ainda é capaz de caçar sentido. Quando o livro fala de <em>voltar para WolfRealm</em>, não está falando de geografia.</p>""",
             """<h2>Como começar a ler</h2>""",
-            """<p>Você pode ler a obra completa de graça no navegador, capítulo por capítulo, ou baixar o PDF. Se preferir entrar pelo universo antes da narrativa, comece por este blog: há artigos sobre <a href="./quem-e-kael.html">Kael</a>, sobre <a href="./os-doze-reinos.html">os Doze Reinos</a> e sobre o <a href="./o-enigma-dos-fragmentos.html">enigma dos nove fragmentos</a> — todos escritos para serem lidos sem spoiler estrutural.</p>""",
+            """<p>Você pode ler a obra completa de graça no navegador, capítulo por capítulo. Se preferir entrar pelo universo antes da narrativa, comece por este blog: há artigos sobre <a href="./quem-e-kael.html">Kael</a>, sobre <a href="./os-doze-reinos.html">os Doze Reinos</a> e sobre o <a href="./o-enigma-dos-fragmentos.html">enigma dos nove fragmentos</a> — todos escritos para serem lidos sem spoiler estrutural.</p>""",
             """<blockquote>“Respostas encerram perguntas. Perguntas criam universos.”</blockquote>""",
         ],
         "faq": [
@@ -62,7 +62,7 @@ ARTICLES = [
         ],
         "faq": [
             ("O resumo tem spoiler?", "Este resumo cobre premissa, estrutura e conflito. A palavra final do enigma — a Última Letra — não é revelada."),
-            ("Dá para ler o livro de graça?", "Sim. O texto completo está disponível no navegador e em PDF, sem cadastro."),
+            ("Dá para ler o livro de graça?", "Sim. O texto completo está disponível no navegador, sem cadastro."),
         ],
     },
     {

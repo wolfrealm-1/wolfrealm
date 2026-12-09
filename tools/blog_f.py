@@ -24,7 +24,7 @@ ARTICLES = [
             """<p>O erro mais comum de quem está voltando a ler ficção científica é começar por um calhamaço denso. Uma sequência melhor:</p>""",
             """<ul><li>Comece por algo curto e com mistério — um livro que dê vontade de virar a página antes de exigir que você entenda um sistema político inteiro.</li><li>Prefira narrativas com um único ponto de vista. Múltiplos narradores em universos novos são um teste de resistência, não um prazer de entrada.</li><li>Escolha um cenário que te interesse de verdade: cidade, mar, floresta, arquivo. O cenário é o que sustenta a ficção científica nacional, mais do que a tecnologia.</li><li>Leia as primeiras páginas em voz alta. Se a prosa em português soar natural, você vai terminar.</li></ul>""",
             """<h2>Onde encontrar em 2026</h2>""",
-            """<p>Há três canais que funcionam: catálogos de editoras independentes, plataformas de leitura gratuita no navegador e o boca a boca de comunidades de leitores. Uma vantagem do momento é que muitos autores publicam o texto integral de graça para serem descobertos — e é o caso de WolfRealm, que pode ser <a href=\"./leitura-gratuita-no-navegador.html\">lido capítulo por capítulo</a> ou baixado em PDF, sem cadastro.</p>""",
+            """<p>Há três canais que funcionam: catálogos de editoras independentes, plataformas de leitura gratuita no navegador e o boca a boca de comunidades de leitores. Uma vantagem do momento é que muitos autores publicam o texto integral de graça para serem descobertos — e é o caso de WolfRealm, que pode ser <a href=\"./leitura-gratuita-no-navegador.html\">lido capítulo por capítulo</a>, sem cadastro, direto no navegador.</p>""",
             """<p>Isso muda a lógica da recomendação: você pode testar o estilo antes de investir. Use esse direito sem culpa. Quinze páginas dizem mais do que qualquer resenha.</p>""",
             """<h2>Um roteiro de leitura em três passos</h2>""",
             """<p><strong>Passo 1:</strong> leia <a href=\"./o-que-e-wolfrealm.html\">o guia do universo</a> para entender o tipo de ficção científica que o livro propõe. <strong>Passo 2:</strong> comece o <a href=\"../livro.html#prologo\">prólogo</a> e vá até o fim do capítulo três. <strong>Passo 3:</strong> se você gostou, siga a <a href=\"./ordem-de-leitura-wolfrealm.html\">ordem de leitura</a>; se não, use os mesmos critérios para escolher outro título nacional.</p>""",
@@ -32,7 +32,7 @@ ARTICLES = [
         ],
         "faq": [
             ("WolfRealm é um livro de ficção científica brasileiro?", "<em>WolfRealm — A Origem</em> é escrito em português por LUXORION e publicado pela Realsociety, com cenário em 2147 na Megacidade Atlântica Sul. Ele mistura ficção científica e fantasia, e é essa mistura que o coloca no debate atual do gênero no Brasil."),
-            ("Preciso comprar para ler?", "Não. O texto completo está disponível gratuitamente no navegador, com opção de PDF. O site trata a obra como leitura aberta."),
+            ("Preciso comprar para ler?", "Não. O texto completo está disponível gratuitamente no navegador. O site trata a obra como leitura aberta."),
             ("Qual é o melhor primeiro capítulo?", "O prólogo define o tom e a pergunta central. Se você quiser entender o universo antes da trama, o blog tem um <a href=\"./guia-dos-capitulos.html\">guia dos 15 capítulos</a>."),
         ],
     },
@@ -65,7 +65,7 @@ ARTICLES = [
         ],
         "faq": [
             ("Preciso escolher caminhos para terminar o livro?", "Não. A narrativa é completa e linear. As camadas de enigma são opcionais: elas mudam a experiência de quem quer investigar, não o acesso ao final."),
-            ("Funciona no celular?", "Sim. O livro é HTML responsivo, sem aplicativo e sem cadastro. O PDF também está disponível para leitura offline."),
+            ("Funciona no celular?", "Sim. O livro é HTML responsivo, sem aplicativo e sem cadastro."),
             ("História interativa é a mesma coisa que jogo?", "Não necessariamente. Aqui a interação é de leitura e investigação; não há placar, avatar ou combate."),
         ],
     },
@@ -170,7 +170,7 @@ ARTICLES = [
         "slug": "onde-ler-ficcao-cientifica-brasileira-gratis",
         "title": "Onde ler ficção científica brasileira de graça (e legalmente)",
         "seo_title": "Ficção científica brasileira grátis: onde ler online",
-        "desc": "Sete lugares para ler ficção científica brasileira de graça e com autorização dos autores, do texto completo no navegador ao PDF para ler offline.",
+        "desc": "Sete lugares para ler ficção científica brasileira de graça e com autorização dos autores, do texto completo no navegador às revistas abertas.",
         "category": "genero",
         "date": "2026-12-04",
         "keywords": [
@@ -182,7 +182,7 @@ ARTICLES = [
         "body": [
             """<p>Ler <strong>ficção científica brasileira de graça</strong> não é gambiarra: é um canal legítimo de descoberta. Autores independentes usam leitura aberta para construir público, e algumas editoras pequenas liberam capítulos ou obras completas em períodos de divulgação. O truque é saber onde procurar e como distinguir acesso autorizado de cópia pirata.</p>""",
             """<h2>1. Site do próprio autor</h2>""",
-            """<p>O canal mais confiável. Quando o texto está no domínio do autor, com página de obra e ano de publicação, a chance de ser autorizado é alta. É o caso de WolfRealm: o livro inteiro está em <a href=\"../livro.html\">realsociety.dev.br/livro.html</a>, sem cadastro, e em <a href=\"../assets/wolfrealm-a-origem.pdf\">PDF</a>.</p>""",
+            """<p>O canal mais confiável. Quando o texto está no domínio do autor, com página de obra e ano de publicação, a chance de ser autorizado é alta. É o caso de WolfRealm: o livro inteiro está em <a href=\"../livro.html\">realsociety.dev.br/livro.html</a>, sem cadastro, capítulo por capítulo.</p>""",
             """<h2>2. Antologias e revistas digitais</h2>""",
             """<p>Revistas de ficção especulativa publicam contos completos gratuitamente e são a melhor porta de entrada para nomes novos. Procure por edições em PDF e por chamadas de submissão — elas indicam que o projeto está ativo.</p>""",
             """<h2>3. Bibliotecas digitais públicas</h2>""",
@@ -200,9 +200,9 @@ ARTICLES = [
             """<p>Se a resposta for “não” para as duas primeiras e “sim” para as duas últimas, procure outra fonte. Ler de graça é ótimo; ler de graça às custas de quem escreveu, não.</p>""",
         ],
         "faq": [
-            ("O livro de WolfRealm é realmente gratuito?", "Sim. O texto integral está disponível no navegador e em PDF, sem cadastro, no site oficial da obra."),
+            ("O livro de WolfRealm é realmente gratuito?", "Sim. O texto integral está disponível no navegador, sem cadastro, no site oficial da obra."),
             ("Preciso criar conta em alguma plataforma?", "Não. A leitura acontece direto no site, com links entre capítulos e sumário."),
-            ("Posso compartilhar o PDF com outras pessoas?", "O correto é compartilhar o link da página oficial, para que o autor acompanhe o alcance da obra."),
+            ("Posso compartilhar o texto com outras pessoas?", "O correto é compartilhar o link da página oficial, para que o autor acompanhe o alcance da obra."),
         ],
     },
     {

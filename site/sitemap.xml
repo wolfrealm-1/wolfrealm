@@ -763,12 +763,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://realsociety.dev.br/blog/como-baixar-o-pdf.html</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://realsociety.dev.br/blog/asena-e-o-menino-criado-pela-loba.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -1315,8 +1309,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/a-prata-e-a-bala-de-prata-de-onde-vem-a-arma-dos-lobisomens.html</loc>
+    <lastmod>2026-08-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/o-lobo-verde-da-alquimia-o-antimonio.html</loc>
     <lastmod>2026-08-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/aconito-a-planta-que-os-gregos-chamavam-de-assassina-de-lobos.html</loc>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1327,8 +1333,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/ferro-frio-o-metal-que-os-seres-noturnos-nao-suportam.html</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/o-lobo-e-o-cao-no-simbolismo-hermetico.html</loc>
     <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/agua-corrente-por-que-o-lobisomem-nao-atravessa-o-rio.html</loc>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1339,8 +1357,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/o-nome-cristao-e-os-tres-golpes-o-ritual-de-desencantamento.html</loc>
+    <lastmod>2026-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/o-lobo-nos-brasoes-europeus.html</loc>
     <lastmod>2026-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/sal-hostia-e-o-teste-da-ferida-como-se-provava-um-lobisomem.html</loc>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1793,11 +1823,5 @@
     <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/assets/wolfrealm-a-origem.pdf</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

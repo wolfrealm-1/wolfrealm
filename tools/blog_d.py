@@ -140,7 +140,7 @@ ARTICLES = [
             """<h2>Leitura 2: real como realidade</h2>""",
             """<p>“Real society” como a sociedade que decide o que é real. Essa é a leitura mais próxima da trama de 2147: em um mundo de registros e métricas, o real é o que está indexado. O projeto editorial assume essa tensão em vez de fingir que ela não existe.</p>""",
             """<h2>O que o projeto publica</h2>""",
-            """<p>Ficção especulativa em português, com publicação gratuita no navegador e PDF. A escolha de não exigir cadastro é editorial: a obra é pensada para circular, ser lida em sala de aula, compartilhada em leitor de e-reader, citada em trabalhos.</p>""",
+            """<p>Ficção especulativa em português, com publicação gratuita no navegador. A escolha de não exigir cadastro é editorial: a obra é pensada para circular, ser lida em sala de aula, compartilhada em leitor de e-reader, citada em trabalhos.</p>""",
             """<h2>Como o site se organiza</h2>""",
             """<ul><li><strong>Início:</strong> apresentação da obra, sinopse, personagens e crônica.</li><li><strong>Livro:</strong> o texto integral, capítulo por capítulo, com âncoras por seção.</li><li><strong>Blog:</strong> artigos de aprofundamento, como este.</li><li><strong>llms.txt:</strong> resumo estruturado para ferramentas de IA e buscadores.</li></ul>""",
             """<h2>O que Realsociety não é</h2>""",
@@ -159,7 +159,7 @@ ARTICLES = [
         "body": [
             """<p>Há nomes que funcionam como assinatura e nomes que funcionam como tese. Realsociety é os dois: assina a publicação e enuncia a pergunta que o livro investiga.</p>""",
             """<h2>Publicar como ato de memória</h2>""",
-            """<p>A trama gira em torno de um arquivo administrado. Publicar uma obra aberta é a resposta editorial a esse problema: enquanto o texto estiver acessível em vários lugares, nenhuma decisão administrativa consegue apagá-lo. A escolha de publicar em HTML e PDF, sem cadastro, é parte do argumento.</p>""",
+            """<p>A trama gira em torno de um arquivo administrado. Publicar uma obra aberta é a resposta editorial a esse problema: enquanto o texto estiver acessível em vários lugares, nenhuma decisão administrativa consegue apagá-lo. A escolha de publicar em HTML aberto, sem cadastro, é parte do argumento.</p>""",
             """<h2>Sociedade real x Sociedade dos Adormecidos</h2>""",
             """<p>O contraste é quase didático. A <a href="./sociedade-dos-adormecidos.html">Sociedade dos Adormecidos</a> guarda para controlar; a proposta do projeto é guardar para distribuir. Mesmo material, ética oposta — e o livro deixa claro que a diferença não está no conteúdo do arquivo, e sim na permissão de leitura.</p>""",
             """<h2>Comunidade como forma de unidade</h2>""",
