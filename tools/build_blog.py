@@ -33,6 +33,7 @@ import blog_f  # noqa: E402
 import blog_g  # noqa: E402
 import blog_pilar  # noqa: E402
 import blog_alquimia  # noqa: E402
+import blog_alquimia_longo  # noqa: E402
 import lore_common  # noqa: E402
 import lore_fc  # noqa: E402
 import lore_lendas  # noqa: E402
@@ -49,7 +50,7 @@ LORE = lore_common.build(
 ARTICLES = (
     blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES
     + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES
-    + blog_pilar.ARTICLES + blog_alquimia.ARTICLES + LORE
+    + blog_pilar.ARTICLES + blog_alquimia.ARTICLES + blog_alquimia_longo.ARTICLES + LORE
 )
 
 CATEGORIES = {
@@ -119,7 +120,7 @@ HEAD = """<!doctype html>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css?v=20261210">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261211">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261212">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
