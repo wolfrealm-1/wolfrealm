@@ -40,6 +40,7 @@ Idioma: português (pt-BR). Domínio canônico: https://realsociety.dev.br. Lice
 
 ## Artigos
 
+- [Ficção científica filosófica: o guia definitivo da teoria da simulação](https://realsociety.dev.br/blog/ficcao-cientifica-filosofica-guia.html): Guia completo da ficção científica filosófica: mito da caverna, hipótese da simulação de Nick Bostrom, consciência artificial, subgêneros especulativos e o que ler.
 - [Livro de ficção científica brasileiro 2026: por onde começar](https://realsociety.dev.br/blog/livro-de-ficcao-cientifica-brasileiro-2026.html): Como encontrar um livro de ficção científica brasileiro em 2026: o que mudou no gênero, quais temas estão em alta e por onde começar a ler sem se perder.
 - [Histórias interativas de ficção científica online: como funcionam](https://realsociety.dev.br/blog/historias-interativas-de-ficcao-cientifica.html): O que são histórias interativas de ficção científica online, como elas funcionam na prática e o que esperar de leituras que reagem ao leitor.
 - [ARG literário em português: o que é e como participar](https://realsociety.dev.br/blog/arg-literario-em-portugues.html): ARG literário em português: o que é um alternate reality game narrativo, como funcionam as pistas fora do texto e onde encontrar experiências em português.
