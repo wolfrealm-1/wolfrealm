@@ -32,6 +32,7 @@ import blog_e  # noqa: E402
 import blog_f  # noqa: E402
 import blog_g  # noqa: E402
 import blog_pilar  # noqa: E402
+import blog_alquimia  # noqa: E402
 import lore_common  # noqa: E402
 import lore_fc  # noqa: E402
 import lore_lendas  # noqa: E402
@@ -48,7 +49,7 @@ LORE = lore_common.build(
 ARTICLES = (
     blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES
     + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES
-    + blog_pilar.ARTICLES + LORE
+    + blog_pilar.ARTICLES + blog_alquimia.ARTICLES + LORE
 )
 
 CATEGORIES = {
