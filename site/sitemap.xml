@@ -55,6 +55,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/a-lupa-capitolina-a-loba-que-virou-simbolo-de-roma.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/ficcao-cientifica-filosofica-guia.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -614,12 +620,6 @@
   </url>
   <url>
     <loc>https://realsociety.dev.br/blog/celestial-howler.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/a-lupa-capitolina-a-loba-que-virou-simbolo-de-roma.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
