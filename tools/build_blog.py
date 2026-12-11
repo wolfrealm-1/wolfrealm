@@ -41,12 +41,18 @@ import lore_lendas  # noqa: E402
 import lore_mitologia  # noqa: E402
 import lore_obscuro  # noqa: E402
 import lore_simbolos  # noqa: E402
+import skyscraper_mitologia  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
     + lore_simbolos.ARTICLES + lore_fc.ARTICLES
     + lore_obscuro.ARTICLES
 )
+
+# Artigos de referência (skyscraper) substituem, pelo slug, os verbetes curtos
+# do dossiê — a URL publicada continua a mesma, o texto é que muda.
+_SKYSCRAPER = {a["slug"]: a for a in skyscraper_mitologia.ARTICLES}
+LORE = [_SKYSCRAPER.get(a["slug"], a) for a in LORE]
 
 ARTICLES = (
     blog_a.ARTICLES + blog_b.ARTICLES + blog_c.ARTICLES + blog_d.ARTICLES
