@@ -259,6 +259,33 @@ def build() -> list[Path]:
         note_title="ORGANIZAÇÃO",
     ))
 
+    save("romulo-cronologia.svg", timeline(
+        "Da cesta ao deus Quirino",
+        "Seis estações da lenda de Rômulo",
+        [
+            ("Alba Longa", ["Amúlio depõe", "o irmão Numitor"]),
+            ("Exposição", ["Gêmeos lançados", "ao Tibre cheio"]),
+            ("Loba", ["Amamenta sob", "a figueira Ruminal"]),
+            ("Fáustulo", ["Pastor recolhe", "os meninos"]),
+            ("753 a.C.", ["Auspícios e", "sulco no Palatino"]),
+            ("Remo", ["Morre no limite", "recém-traçado"]),
+        ],
+        note="Datas lendárias segundo Lívio, Plutarco e Dionísio",
+    ))
+
+    save("romulo-remo-versoes.svg", flow(
+        "Quatro versões para uma morte",
+        "Como as fontes explicam o fim de Remo",
+        steps=[
+            ("O salto", ["Lívio 1.7: Remo", "salta o muro", "e é morto"]),
+            ("A rixa", ["Plutarco: disputa", "durante a obra,", "sem premeditação"]),
+            ("Os auspícios", ["Dionísio: Remo", "perde a leitura", "do voo dos pássaros"]),
+            ("Celer", ["Outras versões:", "o capataz", "mata Remo"]),
+        ],
+        note="A mesma cena, quatro motivos: o que varia é a culpa atribuída a Rômulo.",
+        note_title="FONTES EM DESACORDO",
+    ))
+
     return made
 
 
