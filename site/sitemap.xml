@@ -49,6 +49,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/lupercalia-a-festa-romana-em-que-o-lobo-era-celebrado.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/lupercos-os-sacerdotes-que-corriam-vestidos-de-lobo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/fenrir-o-lobo-que-quebra-correntes.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -643,19 +655,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://realsociety.dev.br/blog/lupercalia-a-festa-romana-em-que-o-lobo-era-celebrado.html</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://realsociety.dev.br/blog/o-enigma-dos-fragmentos.html</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/lupercos-os-sacerdotes-que-corriam-vestidos-de-lobo.html</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

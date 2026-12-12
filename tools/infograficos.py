@@ -286,6 +286,34 @@ def build() -> list[Path]:
         note_title="FONTES EM DESACORDO",
     ))
 
+    save("lupercalia-sequencia.svg", flow(
+        "Do sangue ao riso",
+        "A sequência da Lupercália, passo a passo",
+        steps=[
+            ("Sacrifício", ["Cabra e cão", "no Lupercal, ao", "pé do Palatino"]),
+            ("Toque", ["Faca suja toca", "a testa dos jovens;", "limpeza com leite"]),
+            ("Riso", ["O riso obrigatório", "desfaz o medo", "do sangue"]),
+            ("Peles", ["Tiras de pele", "cortadas: os", "februa do rito"]),
+            ("Corrida", ["Lupercos semi-nus", "golpeiam as mãos", "das matronas"]),
+        ],
+        note="Fontes: Plutarco, Rômulo 21; Ovídio, Fastos 2; Dionísio 1.80.",
+        note_title="O RITO EM CINCO GESTOS",
+    ))
+
+    save("lupercos-carreira.svg", flow(
+        "Do berço ao senado",
+        "O lugar do colégio na carreira aristocrática",
+        steps=[
+            ("Nascimento", ["Filho de família", "senatorial ou", "equestre"]),
+            ("Educação", ["Letras, direito,", "exercício físico", "e retórica"]),
+            ("Colégio", ["Entrada nos", "lupercos; mestre", "e rito anual"]),
+            ("Festa", ["Corrida em 15", "de fevereiro e", "exposição pública"]),
+            ("Carreira", ["Exército, cargos", "e magistraturas", "até o senado"]),
+        ],
+        note="Reconstrução a partir de Cícero, Suetônio e das inscrições dos lupercos.",
+        note_title="UMA ETAPA, NÃO UMA VOCAÇÃO",
+    ))
+
     return made
 
 
