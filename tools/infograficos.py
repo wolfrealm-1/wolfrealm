@@ -370,6 +370,34 @@ def build() -> list[Path]:
         note="A arte é mais antiga que o texto, mas nenhuma imagem antiga identifica os dois lobos",
     ))
 
+    save("hati-eclipse.svg", flow(
+        "A mecânica do eclipse lunar",
+        "Por que a lua escurece, e por que não escurece todo mês",
+        steps=[
+            ("Lua cheia", ["A Lua está", "do lado oposto", "ao Sol"]),
+            ("Nodo", ["A órbita lunar", "cruza o plano", "da eclíptica"]),
+            ("Sombra", ["A sombra da Terra", "avança sobre", "o disco lunar"]),
+            ("Totalidade", ["A luz refratada", "deixa a Lua", "avermelhada"]),
+            ("Retorno", ["A Lua sai da", "sombra e o ciclo", "recomeça"]),
+        ],
+        note="Sem o alinhamento com os nodos, a sombra passa acima ou abaixo da Lua.",
+        note_title="CINCO CONDIÇÕES",
+    ))
+
+    save("hati-cronologia.svg", timeline(
+        "Do astro ao lobo",
+        "Quando cada peça do mito aparece",
+        [
+            ("c. 1200 a.C.", ["Disco solar de", "Trundholm"]),
+            ("séc. V–VII", ["Brácteates e", "placas com feras"]),
+            ("séc. IX–X", ["Composição do", "Grímnismál"]),
+            ("c. 1220", ["Snorri escreve", "a Gylfaginning"]),
+            ("c. 1270", ["Codex Regius", "preserva o poema"]),
+            ("séc. XIX", ["Folclore e", "ilustração"]),
+        ],
+        note="Datas de composição são estimativas; a arte não identifica Hati",
+    ))
+
     return made
 
 

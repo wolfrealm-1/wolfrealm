@@ -55,6 +55,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/hati-hrovitnisson-o-lobo-que-persegue-a-lua.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/hirpi-sorani-os-sacerdotes-lobo-do-monte-soratte.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -194,12 +200,6 @@
   </url>
   <url>
     <loc>https://realsociety.dev.br/blog/romance-ficcao-cientifica-nacional-caracteristicas.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/hati-hrovitnisson-o-lobo-que-persegue-a-lua.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
