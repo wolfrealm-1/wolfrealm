@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://realsociety.dev.br/blog/geri-e-freki-os-lobos-que-comem-com-odin.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://realsociety.dev.br/blog/hirpi-sorani-os-sacerdotes-lobo-do-monte-soratte.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -170,12 +176,6 @@
   </url>
   <url>
     <loc>https://realsociety.dev.br/blog/o-que-e-ficcao-especulativa.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/geri-e-freki-os-lobos-que-comem-com-odin.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

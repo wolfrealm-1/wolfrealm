@@ -42,6 +42,7 @@ import lore_mitologia  # noqa: E402
 import lore_obscuro  # noqa: E402
 import lore_simbolos  # noqa: E402
 import skyscraper_mitologia  # noqa: E402
+import skyscraper_mitologia_geri  # noqa: E402
 import skyscraper_mitologia_hirpi  # noqa: E402
 import skyscraper_mitologia_lupercos  # noqa: E402
 import skyscraper_mitologia_onda2  # noqa: E402
@@ -61,6 +62,7 @@ _SKYSCRAPER = {
         + skyscraper_mitologia_onda2.ARTICLES
         + skyscraper_mitologia_lupercos.ARTICLES
         + skyscraper_mitologia_hirpi.ARTICLES
+        + skyscraper_mitologia_geri.ARTICLES
     )
 }
 LORE = [_SKYSCRAPER.get(a["slug"], a) for a in LORE]

@@ -342,6 +342,34 @@ def build() -> list[Path]:
         note="Datas prováveis e datas seguras, separadas na legenda",
     ))
 
+    save("geri-freki-servico.svg", flow(
+        "O séquito de Óðinn",
+        "Um deus, quatro animais, quatro funções",
+        steps=[
+            ("A carne", ["Servida no salão", "pelo deus, em", "porções generosas"]),
+            ("O deus", ["Não come: o vinho", "é, para ele,", "comida e bebida"]),
+            ("Os lobos", ["Geri e Freki", "recebem a carne", "e se fartam"]),
+            ("O séquito", ["Corvos informam,", "cavalo transporta,", "lobos consomem"]),
+            ("A cena", ["Quem governa", "distribui; a fome", "é alimentada"]),
+        ],
+        note="Fonte: Grímnismál 19; Gylfaginning 38 (Edda em prosa). Nomes: \"o guloso\" e \"o voraz\".",
+        note_title="CINCO ELEMENTOS DE UMA ESTROFE",
+    ))
+
+    save("geri-freki-cronologia.svg", timeline(
+        "Da fera ao papel",
+        "Quando os dois lobos aparecem na documentação",
+        [
+            ("séc. V–VII", ["Brácteates de ouro", "e placas de Torslunda"]),
+            ("séc. VIII", ["Pedras pintadas", "de Gotland"]),
+            ("séc. IX", ["Tapeçaria", "de Oseberg"]),
+            ("c. 1220", ["Snorri escreve", "a Gylfaginning"]),
+            ("c. 1270", ["Codex Regius", "preserva o poema"]),
+            ("1876", ["Doepler ilustra", "o ciclo do Anel"]),
+        ],
+        note="A arte é mais antiga que o texto, mas nenhuma imagem antiga identifica os dois lobos",
+    ))
+
     return made
 
 
