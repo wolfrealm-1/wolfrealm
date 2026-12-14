@@ -13,6 +13,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -35,6 +36,7 @@ import blog_pilar  # noqa: E402
 import blog_alquimia  # noqa: E402
 import blog_alquimia_animais  # noqa: E402
 import blog_alquimia_longo  # noqa: E402
+import glossario  # noqa: E402
 import lore_common  # noqa: E402
 import lore_fc  # noqa: E402
 import lore_lendas  # noqa: E402
@@ -146,7 +148,7 @@ HEAD = """<!doctype html>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css?v=20261210">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261212">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261214">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -164,6 +166,7 @@ HEADER = """  <header class="b-header">
         <a href="../index.html">Início</a>
         <a href="../index.html#universo">Universo</a>
         <a href="./index.html" class="is-active">Blog</a>
+        <a href="./glossario-wolfrealm.html">Glossário</a>
         <a href="../nft.html">NFT</a>
       </nav>
       <a class="b-btn b-nav-cta" href="../livro.html">Ler o livro</a>
@@ -180,6 +183,7 @@ FOOTER = """  <footer class="b-footer">
         <a href="./mitologia-lobos.html">Mitologia</a>
         <a href="./lendas-de-lobos.html">Lendas</a>
         <a href="./simbolos-de-lobos.html">Símbolos</a>
+        <a href="./glossario-wolfrealm.html">Glossário</a>
         <a href="./ficcao-cientifica-lobos.html">Ficção científica</a>
         <a href="../livro.html">Ler o livro</a>
         <a href="../llms.txt">llms.txt</a>
@@ -311,6 +315,7 @@ def render_hub(key: str) -> str:
         <p>Outros dossiês do blog:
 {others}
         </p>
+        <p>Para consultar nomes de deuses, rituais, termos-chave e o índice A–Z de todos os artigos, use o <a href="./glossario-wolfrealm.html">glossário de mitologia dos lobos</a>.</p>
       </div>
 
       <section class="b-group">
@@ -470,7 +475,7 @@ def render_index() -> str:
       </section>"""
         )
 
-    chips = "\n".join(
+    chips = '        <a href="./glossario-wolfrealm.html">Glossário</a>\n' + "\n".join(
         f'        <a href="{CATEGORIES_HREF[key]}">{label}</a>' for key, label in CATEGORIES.items()
     )
 
@@ -518,6 +523,7 @@ def render_llms() -> str:
         "- [Início](https://realsociety.dev.br/): apresentação do livro, sinopse, personagens e sinopse dos capítulos.",
         "- [Ler o livro completo](https://realsociety.dev.br/livro.html): texto integral em HTML, com prólogo, 15 capítulos, fragmentos e epílogo.",
         "- [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.",
+        "- [Glossário de mitologia dos lobos e de WolfRealm](https://realsociety.dev.br/blog/glossario-wolfrealm.html): glossário com nomes de deuses, rituais, símbolos, termos-chave e índice A–Z de todos os artigos.",
         "- [Coleção NFT lobi-345](https://realsociety.dev.br/nft.html): 56 itens na rede Polygon com personagens, as Doze Coroas, as cidades e as relíquias do universo.",
         "",
         "## Portas de entrada por tema e gênero",
@@ -573,6 +579,7 @@ def render_sitemap() -> str:
     ]
     for key in HUBS:
         entries.append((f"https://realsociety.dev.br/blog/{HUBS[key][0]}.html", "2026-12-07", "weekly", "0.8"))
+    entries.append((f"https://realsociety.dev.br/blog/{glossario.SLUG}.html", "2026-12-14", "weekly", "0.9"))
     for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True):
         entries.append((f"https://realsociety.dev.br/blog/{a['slug']}.html", a["date"], "monthly", "0.7"))
     rows = "\n".join(
@@ -580,6 +587,243 @@ def render_sitemap() -> str:
         for loc, mod, freq, prio in entries
     )
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+
+
+GLOSSARY_TITLE = "Glossário de mitologia dos lobos: deuses, rituais e termos-chave"
+GLOSSARY_DESC = (
+    "Glossário de mitologia dos lobos em português: nomes de deuses, rituais, festas, "
+    "símbolos e termos-chave, com backlinks diretos para os mitos e artigos de cada título."
+)
+
+
+def _anchor(text: str) -> str:
+    s = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).lower().strip("-")
+    return re.sub(r"-{2,}", "-", s) or "termo"
+
+
+def _letter(title: str) -> str:
+    s = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().upper()
+    m = re.match(r"[A-Z]", s)
+    return m.group(0) if m else "#"
+
+
+def render_glossario(articles: list[dict]) -> str:
+    by_slug = {a["slug"]: a for a in articles}
+    all_terms = [t for sec in glossario.SECTIONS for g in sec["subgroups"] for t in g["terms"]]
+    missing = sorted({s for t in all_terms for s in t["slugs"] if s not in by_slug})
+    if missing:
+        raise SystemExit("glossario: slugs inexistentes: " + ", ".join(missing))
+
+    seen_anchor: dict[str, int] = {}
+
+    def unique_anchor(text: str) -> str:
+        base = _anchor(text)
+        n = seen_anchor.get(base, 0) + 1
+        seen_anchor[base] = n
+        return base if n == 1 else f"{base}-{n}"
+
+    def term_html(t: dict) -> str:
+        primary = by_slug[t["slugs"][0]]
+        anchor = "term-" + unique_anchor(t["term"])
+        aka = f' <span class="g-aka">{esc(t["aka"])}</span>' if t.get("aka") else ""
+        extra = t["slugs"][1:]
+        links = ""
+        if extra:
+            links = ' <span class="g-links">Ver também: ' + " · ".join(
+                f'<a href="./{s}.html">{esc(by_slug[s]["title"])}</a>' for s in extra
+            ) + "</span>"
+        return (
+            f'          <dt id="{anchor}"><a href="./{primary["slug"]}.html">{esc(t["term"])}</a>{aka}</dt>\n'
+            f'          <dd>{t["def"]}{links}</dd>'
+        )
+
+    sections_html = []
+    for sec in glossario.SECTIONS:
+        subs = []
+        count = sum(len(g["terms"]) for g in sec["subgroups"])
+        for g in sec["subgroups"]:
+            dl = "\n".join(term_html(t) for t in g["terms"])
+            subs.append(
+                f'      <div class="g-sub">\n'
+                f'        <h3 id="{g["id"]}">{g["title"]} <small>{len(g["terms"])} verbetes</small></h3>\n'
+                f'        <dl class="g-list">\n{dl}\n        </dl>\n'
+                f'      </div>'
+            )
+        sections_html.append(
+            f'    <section class="b-group g-section" id="{sec["id"]}">\n'
+            f'      <h2>{sec["title"]} <small>{count} verbetes</small></h2>\n'
+            f'      <p class="g-intro">{sec["intro"]}</p>\n'
+            + "\n".join(subs)
+            + "\n    </section>"
+        )
+
+    ordered = sorted(
+        articles,
+        key=lambda a: unicodedata.normalize("NFKD", a["title"]).encode("ascii", "ignore").decode().lower(),
+    )
+    by_letter: dict[str, list[dict]] = {}
+    for a in ordered:
+        by_letter.setdefault(_letter(a["title"]), []).append(a)
+    letters = sorted(by_letter)
+    alpha_nav = " ".join(f'<a href="#letra-{l}">{l}</a>' for l in letters)
+    index_blocks = []
+    for l in letters:
+        lis = "\n".join(
+            f'          <li><a href="./{a["slug"]}.html">{esc(a["title"])}</a></li>'
+            for a in by_letter[l]
+        )
+        index_blocks.append(
+            f'      <div class="g-letter">\n'
+            f'        <h3 id="letra-{l}">{l} <small>{len(by_letter[l])} artigos</small></h3>\n'
+            f'        <ul class="g-az">\n{lis}\n        </ul>\n'
+            f'      </div>'
+        )
+    index_html = (
+        '    <section class="b-group g-section" id="indice">\n'
+        f'      <h2>Mitos e artigos por título <small>{len(articles)} artigos · índice A–Z</small></h2>\n'
+        '      <p class="g-intro">Todos os mitos e artigos do blog, em ordem alfabética pelo título. '
+        'Cada link leva ao texto completo, com fontes, contexto e palavras-chave.</p>\n'
+        f'      <p class="g-alpha-nav" aria-label="Índice alfabético">{alpha_nav}</p>\n'
+        + "\n".join(index_blocks)
+        + "\n    </section>"
+    )
+
+    faqs = "\n".join(
+        f'        <details><summary>{esc(q)}</summary><p>{ans}</p></details>'
+        for q, ans in glossario.FAQS
+    )
+    faq_html = (
+        '    <section class="b-faq" id="perguntas-frequentes">\n'
+        '      <h2>Perguntas frequentes sobre o glossário</h2>\n'
+        f'{faqs}\n'
+        '    </section>'
+    )
+
+    nav_chips = "\n".join(
+        f'        <a href="#{sec["id"]}">{esc(sec["nav"])}</a>' for sec in glossario.SECTIONS
+    )
+
+    url = f"{BASE}/blog/{glossario.SLUG}.html"
+    defined_terms = [
+        {
+            "@type": "DefinedTerm",
+            "name": t["term"],
+            "termCode": _anchor(t["term"]),
+            "description": re.sub(r"<[^>]+>", "", t["def"] + ((" — " + t["aka"]) if t.get("aka") else "")),
+            "url": f"{BASE}/blog/{t['slugs'][0]}.html",
+            "inDefinedTermSet": url,
+        }
+        for t in all_terms
+    ]
+    jsonld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "DefinedTermSet",
+                "name": "Glossário de mitologia dos lobos e de WolfRealm",
+                "description": GLOSSARY_DESC,
+                "url": url,
+                "inLanguage": "pt-BR",
+                "publisher": {"@type": "Organization", "name": "Realsociety"},
+                "hasDefinedTerm": defined_terms,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": "Glossário", "item": url},
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", ans)},
+                    }
+                    for q, ans in glossario.FAQS
+                ],
+            },
+        ],
+        ensure_ascii=False,
+        indent=2,
+    )
+    related_items = [
+        ("./mitologia-lobos.html", "Mitologia dos Lobos — dossiê completo"),
+        ("./lendas-de-lobos.html", "Lendas & Folclore — dossiê completo"),
+        ("./simbolos-de-lobos.html", "Símbolos & Misticismo — dossiê completo"),
+        ("./ficcao-cientifica-lobos.html", "Ficção Científica — dossiê completo"),
+        ("./index.html", "Todos os artigos do blog"),
+        ("../livro.html", "Ler WolfRealm — A Origem"),
+    ]
+    related_html = "\n".join(
+        f'          <li><a href="{href}">{esc(label)}</a></li>' for href, label in related_items
+    )
+    return (
+        HEAD.format(
+            title=esc(GLOSSARY_TITLE),
+            desc=esc(GLOSSARY_DESC),
+            url=url,
+            ogtype="website",
+            ogtitle=esc(GLOSSARY_TITLE),
+            author=AUTHOR,
+            base=BASE,
+            extra="",
+            jsonld=jsonld,
+        )
+        + HEADER
+        + f"""
+  <main class="b-main">
+    <article class="b-glossary">
+      <nav class="b-crumbs" aria-label="Trilha de navegação">
+        <a href="../index.html">Início</a> <span>/</span> <a href="./index.html">Blog</a> <span>/</span> <span>Glossário</span>
+      </nav>
+      <div class="b-hero">
+        <p class="b-kicker">Glossário · {len(all_terms)} verbetes · {len(articles)} artigos</p>
+        <h1>Glossário de mitologia dos <em>lobos</em> e de WolfRealm</h1>
+        <p class="b-lede">{GLOSSARY_DESC}</p>
+        <p class="b-chips">
+{nav_chips}
+          <a href="#indice">Índice A–Z</a>
+          <a href="#perguntas-frequentes">FAQ</a>
+        </p>
+      </div>
+
+      <div class="b-body b-glossary-body">
+        <p>Use este glossário como ponto de partida: cada verbete reúne sinônimos, palavras-chave e um link direto para o artigo completo. As subdivisões vão de <strong>nomes de deuses</strong> e <strong>rituais</strong> a <strong>termos-chave</strong>, <strong>símbolos</strong> e <strong>povos e tradições</strong>. Para o panorama completo, veja os dossiês de <a href="./mitologia-lobos.html">mitologia dos lobos</a>, <a href="./lendas-de-lobos.html">lendas e folclore</a>, <a href="./simbolos-de-lobos.html">símbolos e misticismo</a> e <a href="./ficcao-cientifica-lobos.html">ficção científica</a>.</p>
+
+{chr(10).join(sections_html)}
+
+{index_html}
+
+{faq_html}
+      </div>
+
+      <aside class="b-cta">
+        <p class="b-cta-kicker">A obra por trás do glossário</p>
+        <h2>WolfRealm — A Origem</h2>
+        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador, sem cadastro.</p>
+        <p class="b-cta-actions">
+          <a class="b-btn" href="../livro.html">Ler o livro agora →</a>
+        </p>
+      </aside>
+
+      <section class="b-related">
+        <h2>Continue explorando</h2>
+        <ul>
+{related_html}
+        </ul>
+      </section>
+    </article>
+  </main>
+"""
+        + FOOTER.format(author=AUTHOR)
+    )
 
 
 def main() -> None:
@@ -594,6 +838,7 @@ def main() -> None:
     (BLOG / "index.html").write_text(render_index(), encoding="utf-8")
     for key in HUBS:
         (BLOG / f"{HUBS[key][0]}.html").write_text(render_hub(key), encoding="utf-8")
+    (BLOG / f"{glossario.SLUG}.html").write_text(render_glossario(ARTICLES), encoding="utf-8")
     for a in ARTICLES:
         (BLOG / f"{a['slug']}.html").write_text(render_article(a), encoding="utf-8")
     (SITE / "llms.txt").write_text(render_llms(), encoding="utf-8")
@@ -603,7 +848,8 @@ def main() -> None:
     print(f"index: {BLOG / 'index.html'}")
     print(f"llms.txt: {SITE / 'llms.txt'}")
     print(f"hubs: {len(HUBS)}")
-    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 5 + len(HUBS)} urls)")
+    print(f"glossario: {BLOG / (glossario.SLUG + '.html')}")
+    print(f"sitemap: {SITE / 'sitemap.xml'} ({len(ARTICLES) + 6 + len(HUBS)} urls)")
 
 
 if __name__ == "__main__":
