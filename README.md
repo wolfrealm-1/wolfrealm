@@ -25,8 +25,10 @@ python3 -m http.server 8000
 
 ## Deploy no Cloudflare
 
-O site é publicado como Worker com assets estáticos (`wrangler.jsonc`), em
-`https://wolfrealm.wolfrealm.workers.dev`. O `html_handling` está em `none` para
+O site é publicado como Worker com assets estáticos (`wrangler.jsonc`), no
+domínio `https://realsociety.dev.br` (e em `https://www.realsociety.dev.br`),
+com os hostnames cadastrados como Custom Domains do Worker `wolfrealm`, na conta
+Cloudflare `232a1e0e53691269770545ea2cf9b371`. O `html_handling` está em `none` para
 manter as URLs terminadas em `.html`, e `src/index.js` resolve `/` e `/livro`.
 
 Cada push na branch `main` publica sozinho pelo workflow
