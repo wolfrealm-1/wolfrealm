@@ -1,0 +1,19 @@
+{
+  // WolfRealm — A Origem
+  // Publica a pasta site/ como Worker com assets estáticos.
+  // html_handling "none" mantém as URLs terminadas em .html, iguais às do
+  // Netlify e às que já estão no sitemap. O script mínimo em src/index.js
+  // resolve a raiz "/" e o caminho "/livro".
+  "name": "wolfrealm",
+  "compatibility_date": "2026-12-14",
+  "main": "src/index.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

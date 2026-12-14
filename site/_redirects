@@ -1,0 +1,3 @@
+# WolfRealm — regras de rota para hosts estáticos (Cloudflare Pages / Netlify).
+# /livro serve o livro.html sem mudar a URL.
+/livro  /livro.html  200
