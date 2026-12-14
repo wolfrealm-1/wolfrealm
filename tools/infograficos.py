@@ -314,6 +314,34 @@ def build() -> list[Path]:
         note_title="UMA ETAPA, NÃO UMA VOCAÇÃO",
     ))
 
+    save("hirpi-rito.svg", flow(
+        "No monte Soratte",
+        "A travessia das brasas, gesto por gesto",
+        steps=[
+            ("Sacrifício", ["Famílias hirpias", "oferecem a Apolo", "no santuário"]),
+            ("Fogueira", ["Pinho empilhado", "arde até virar", "brasa alta"]),
+            ("Leito", ["Brasas espalhadas", "e cobertas de", "cinza isolante"]),
+            ("Travessia", ["Sacerdotes descalços", "cruzam o leito", "sem se ferir"]),
+            ("Prova", ["A comunidade vê:", "o deus protege", "a linhagem"]),
+        ],
+        note="Fontes: Plínio, HN 7.19; Virgílio, Eneida 11.785–798; Sílio Itálico 5.175.",
+        note_title="UM RITO, CINCO MOMENTOS",
+    ))
+
+    save("hirpi-cronologia.svg", timeline(
+        "Do altar ao mosteiro",
+        "Uma montanha, três religiões",
+        [
+            ("séc. VI a.C.", ["Cultos sabinos", "no vale do Tibre"]),
+            ("290 a.C.", ["Roma vence", "os sabinos"]),
+            ("séc. II–I a.C.", ["Isenção militar", "concedida"]),
+            ("c. 77 d.C.", ["Plínio registra", "o rito"]),
+            ("séc. IV", ["Sérvio comenta", "o costume antigo"]),
+            ("séc. VI d.C.", ["San Silvestro", "no cume"]),
+        ],
+        note="Datas prováveis e datas seguras, separadas na legenda",
+    ))
+
     return made
 
 
