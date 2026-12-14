@@ -23,16 +23,19 @@ python3 -m http.server 8000
 # abra http://localhost:8000
 ```
 
-## Deploy no Netlify
+## Deploy no Cloudflare
 
-O repositório já traz `netlify.toml` com `publish = "site"`, então basta conectar
-o repositório no Netlify e não configurar nada no painel:
+O site é publicado como Worker com assets estáticos (`wrangler.jsonc`), em
+`https://wolfrealm.wolfrealm.workers.dev`. O `html_handling` está em `none` para
+manter as URLs terminadas em `.html`, e `src/index.js` resolve `/` e `/livro`.
 
-- **Build command:** *(vazio)*
-- **Publish directory:** `site`
-
-Ou, sem Git:
+Cada push na branch `main` publica sozinho pelo workflow
+`.github/workflows/deploy.yml` (GitHub Actions + `wrangler deploy`). Para
+publicar daqui sem esperar o GitHub:
 
 ```bash
-npx netlify-cli deploy --prod --dir=site
+CLOUDFLARE_API_TOKEN=... npx wrangler@3 deploy
 ```
+
+O `netlify.toml` continua no repositório como referência, mas o Netlify está
+sem créditos e não recebe mais deploys.
