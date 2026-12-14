@@ -195,6 +195,150 @@ def bars(title, kicker, rows, note=None, caption=None) -> str:
     return "".join(out)
 
 
+def star_path(cx, cy, r, n, step, stroke=GOLD, sw=2.4) -> str:
+    """Polígono estelar {n/step}, com um ponto no topo."""
+    import math
+    pts = []
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * (i * step % n) / n
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+    return f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+
+
+def sym_pegada(cx, cy) -> str:
+    out = [f'<ellipse cx="{cx}" cy="{cy + 20}" rx="27" ry="20" fill="none" stroke="{GOLD}" stroke-width="2.4"/>']
+    for dx, dy, rot in [(-30, -16, -22), (-12, -34, -8), (12, -34, 8), (30, -16, 22)]:
+        out.append(f'<ellipse cx="{cx + dx}" cy="{cy + dy}" rx="7.5" ry="10.5" fill="none" stroke="{GOLD}" stroke-width="2.2" transform="rotate({rot} {cx + dx} {cy + dy})"/>')
+    for dx, dy in [(-30, -16), (-12, -34), (12, -34), (30, -16)]:
+        out.append(f'<line x1="{cx + dx}" y1="{cy + dy - 8}" x2="{cx + dx * 1.18}" y2="{cy + dy - 22}" stroke="{GOLD}" stroke-width="1.5" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def sym_pele(cx, cy) -> str:
+    d = (f"M {cx - 64} {cy - 30} C {cx - 70} {cy - 56} {cx - 40} {cy - 64} {cx - 24} {cy - 54} "
+         f"L {cx - 16} {cy - 70} L {cx - 5} {cy - 52} L {cx + 5} {cy - 70} L {cx + 16} {cy - 52} "
+         f"L {cx + 24} {cy - 54} C {cx + 40} {cy - 64} {cx + 70} {cy - 56} {cx + 64} {cy - 30} "
+         f"L {cx + 52} {cy + 46} L {cx + 34} {cy + 54} L {cx + 24} {cy + 34} "
+         f"L {cx + 12} {cy + 52} L {cx} {cy + 34} L {cx - 12} {cy + 52} "
+         f"L {cx - 24} {cy + 34} L {cx - 34} {cy + 54} L {cx - 52} {cy + 46} Z")
+    out = [f'<path d="{d}" fill="#1b1710" stroke="{GOLD}" stroke-width="2.4" stroke-linejoin="round"/>']
+    for dx in (-32, 0, 32):
+        out.append(f'<line x1="{cx + dx}" y1="{cy - 24}" x2="{cx + dx}" y2="{cy + 24}" stroke="#5a4c33" stroke-width="1.4"/>')
+    return "".join(out)
+
+
+def sym_cinto(cx, cy) -> str:
+    out = [rect(cx - 94, cy - 11, 188, 22, "#1b1710", GOLD, 6, 2.2), rect(cx - 13, cy - 17, 26, 34, "none", GOLD, 4, 2.2)]
+    out.append(f'<line x1="{cx - 6}" y1="{cy - 12}" x2="{cx - 6}" y2="{cy + 12}" stroke="{GOLD}" stroke-width="2"/>')
+    for i in range(3):
+        x = cx + 34 + i * 20
+        out.append(dot(x, cy, 6, "none"))
+        out.append(f'<circle cx="{x}" cy="{cy}" r="6" fill="none" stroke="{GOLD}" stroke-width="2"/>')
+    for i in range(3):
+        x = cx - 34 - i * 20
+        out.append(f'<circle cx="{x}" cy="{cy}" r="6" fill="none" stroke="{GOLD}" stroke-width="2"/>')
+    return "".join(out)
+
+
+def sym_dente(cx, cy) -> str:
+    out = [f'<path d="M {cx - 44} {cy - 44} Q {cx} {cy - 16} {cx + 44} {cy - 44}" fill="none" stroke="{GOLD}" stroke-width="1.8"/>']
+    out.append(f'<path d="M {cx - 20} {cy - 34} C {cx - 24} {cy + 4} {cx - 10} {cy + 30} {cx} {cy + 44} C {cx + 10} {cy + 30} {cx + 24} {cy + 4} {cx + 20} {cy - 34} Z" fill="#1b1710" stroke="{GOLD}" stroke-width="2.4"/>')
+    out.append(f'<path d="M {cx - 9} {cy - 30} C {cx - 6} {cy + 2} {cx - 2} {cy + 20} {cx} {cy + 28}" fill="none" stroke="#8f7a4e" stroke-width="1.5"/>')
+    return "".join(out)
+
+
+def sym_lua(cx, cy) -> str:
+    out = [f'<circle cx="{cx}" cy="{cy}" r="30" fill="#2a2318" stroke="{GOLD}" stroke-width="2.2"/>']
+    out.append(f'<path d="M {cx - 58} {cy - 32} A 36 36 0 1 0 {cx - 58} {cy + 32} A 27 27 0 1 1 {cx - 58} {cy - 32} Z" fill="#1b1710" stroke="{GOLD}" stroke-width="2.2"/>')
+    out.append(f'<path d="M {cx + 58} {cy - 32} A 36 36 0 1 1 {cx + 58} {cy + 32} A 27 27 0 1 0 {cx + 58} {cy - 32} Z" fill="#1b1710" stroke="{GOLD}" stroke-width="2.2"/>')
+    out.append(f'<circle cx="{cx - 66}" cy="{cy - 42}" r="2" fill="{GOLD}"/>')
+    out.append(f'<circle cx="{cx + 70}" cy="{cy + 38}" r="1.6" fill="{GOLD}"/>')
+    return "".join(out)
+
+
+def sym_agua(cx, cy) -> str:
+    out = []
+    for i, dy in enumerate((-26, 0, 26)):
+        s = 1 if i % 2 == 0 else -1
+        out.append(f'<path d="M {cx - 80} {cy + dy} q 20 {-16 * s} 40 0 t 40 0 t 40 0" fill="none" stroke="{GOLD}" stroke-width="2.4" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def sym_pentagrama(cx, cy) -> str:
+    return f'<circle cx="{cx}" cy="{cy}" r="46" fill="none" stroke="{GOLD}" stroke-width="1.8"/>' + star_path(cx, cy, 44, 5, 2)
+
+
+def sym_heptagrama(cx, cy) -> str:
+    return f'<circle cx="{cx}" cy="{cy}" r="47" fill="none" stroke="{GOLD}" stroke-width="1.8"/>' + star_path(cx, cy, 45, 7, 3)
+
+
+def sym_olho(cx, cy) -> str:
+    out = [f'<path d="M {cx - 66} {cy} Q {cx} {cy - 44} {cx + 66} {cy} Q {cx} {cy + 44} {cx - 66} {cy} Z" fill="none" stroke="{GOLD}" stroke-width="2.4"/>']
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="22" fill="none" stroke="{GOLD}" stroke-width="2"/>')
+    out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="6" ry="19" fill="{GOLD}"/>')
+    for dx, dy in [(-58, -30), (0, -42), (58, -30), (-58, 30), (0, 42), (58, 30)]:
+        out.append(f'<line x1="{cx + dx}" y1="{cy + dy}" x2="{cx + dx * 1.16}" y2="{cy + dy * 1.16}" stroke="{GOLD}" stroke-width="1.6" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def sym_roda(cx, cy) -> str:
+    import math
+    out = [f'<circle cx="{cx}" cy="{cy}" r="46" fill="none" stroke="{GOLD}" stroke-width="2.2"/>', dot(cx, cy, 6)]
+    for i in range(6):
+        a = -math.pi / 2 + i * math.pi / 3
+        out.append(f'<line x1="{cx}" y1="{cy}" x2="{cx + 46 * math.cos(a):.1f}" y2="{cy + 46 * math.sin(a):.1f}" stroke="{GOLD}" stroke-width="1.8"/>')
+    return "".join(out)
+
+
+def sym_gancho(cx, cy) -> str:
+    d = (f"M {cx - 46} {cy - 38} C {cx - 24} {cy - 54} {cx - 12} {cy - 24} {cx - 28} {cy - 12} "
+         f"L {cx + 28} {cy + 12} C {cx + 12} {cy + 24} {cx + 24} {cy + 54} {cx + 46} {cy + 38}")
+    return f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def sym_nome(cx, cy) -> str:
+    out = [rect(cx - 86, cy - 34, 172, 68, "#1b1710", GOLD, 6, 2)]
+    out.append(f'<line x1="{cx - 52}" y1="{cy - 26}" x2="{cx - 52}" y2="{cy + 26}" stroke="{GOLD}" stroke-width="1.8"/>')
+    out.append(f'<line x1="{cx - 46}" y1="{cy - 6}" x2="{cx - 58}" y2="{cy - 6}" stroke="{GOLD}" stroke-width="1.8"/>')
+    for i, w in enumerate((64, 78, 48)):
+        out.append(f'<path d="M {cx - 36} {cy - 16 + i * 16} q 8 -6 16 0 t 16 0" fill="none" stroke="{MUT}" stroke-width="1.6" stroke-linecap="round"/>')
+        out.append(f'<line x1="{cx - 36}" y1="{cy - 12 + i * 16}" x2="{cx - 36 + w}" y2="{cy - 12 + i * 16}" stroke="#4a4030" stroke-width="1" opacity="0.6"/>')
+    return "".join(out)
+
+
+def symbol_plate(title, kicker, symbols, note=None) -> str:
+    """Prancha de seis símbolos: desenho, nome e legenda curta."""
+    out = frame(title, kicker, note)
+    w, h, gx, gy = 340, 212, 30, 22
+    for i, (label, caption, draw) in enumerate(symbols):
+        col, row = i % 3, i // 3
+        x = 60 + col * (w + gx)
+        y = 166 + row * (h + gy)
+        out.append(rect(x, y, w, h, PANEL))
+        out.append(draw(x + w / 2, y + 88))
+        out.append(text(x + w / 2, y + 158, label.upper(), 15, GOLD_SOFT, anchor="middle", weight="600", spacing=1.6))
+        out.append(text(x + w / 2, y + 182, caption, 12.5, MUT, anchor="middle"))
+    footer(out, "Infográfico · WolfRealm — A Origem")
+    return "".join(out)
+
+
+def ritual_map(title, kicker, rows) -> str:
+    """Dez famílias de rituais em duas fileiras."""
+    out = frame(title, kicker, None)
+    w, h, gx, gy = 204, 188, 15, 20
+    for i, (num, label, body) in enumerate(rows):
+        col, row = i % 5, i // 5
+        x = 60 + col * (w + gx)
+        y = 172 + row * (h + gy)
+        out.append(rect(x, y, w, h, PANEL, GOLD if i in (0, 4) else LINE, 8, 1.8 if i in (0, 4) else 1.2))
+        out.append(text(x + 18, y + 30, num, 11, GOLD, spacing=2, weight="600"))
+        out.append(text(x + 18, y + 58, label, 15, PAPER, weight="600"))
+        out.append(lines(x + 18, y + 84, body, 12, MUT, leading=17))
+    footer(out, "Infográfico · WolfRealm — A Origem")
+    return "".join(out)
+
+
 def build() -> list[Path]:
     OUT.mkdir(parents=True, exist_ok=True)
     made = []
@@ -396,6 +540,80 @@ def build() -> list[Path]:
             ("séc. XIX", ["Folclore e", "ilustração"]),
         ],
         note="Datas de composição são estimativas; a arte não identifica Hati",
+    ))
+
+    save("rituais-mapa.svg", ritual_map(
+        "Dez famílias, um só problema",
+        "Como as culturas organizaram a transformação",
+        [
+            ("01", "Objeto", ["Pele, cinto ou", "máscara: vestir", "transforma."]),
+            ("02", "Pacto", ["Entrega ao diabo", "em troca do", "poder."]),
+            ("03", "Unguento", ["Pomada de plantas", "e gordura: voo", "e delírio."]),
+            ("04", "Bebida", ["Poção ou comida", "oferecida por", "um estranho."]),
+            ("05", "Herança", ["Sétimo filho:", "destino de", "nascimento."]),
+            ("06", "Morto", ["O cadáver que", "não descansa e", "volta como lobo."]),
+            ("07", "Lugar", ["Encruzilhada,", "lagoa, ruína ou", "cume sagrado."]),
+            ("08", "Tempo", ["Lua cheia, Santa", "Lúcia, Pentecostes", "ou São João."]),
+            ("09", "Alma", ["O corpo dorme;", "o duplo animal", "caça."]),
+            ("10", "Máscara", ["A festa encena", "a fera para", "controlá-la."]),
+        ],
+    ))
+
+    save("rituais-simbolos.svg", symbol_plate(
+        "Os símbolos do rito",
+        "Prancha 1 · objeto e animal",
+        [
+            ("Pegada", "o rastro que transmite a força", sym_pegada),
+            ("Pele", "o corpo vazio que se veste", sym_pele),
+            ("Cinto", "o fecho que muda o estado", sym_cinto),
+            ("Dente", "a arma que vira amuleto", sym_dente),
+            ("Lua", "o calendário da transformação", sym_lua),
+            ("Água", "o limite que se atravessa", sym_agua),
+        ],
+    ))
+
+    save("rituais-simbolos-2.svg", symbol_plate(
+        "Os símbolos do rito",
+        "Prancha 2 · marca e proteção",
+        [
+            ("Pentagrama", "o Drudenfuß que fecha a porta", sym_pentagrama),
+            ("Sete pontas", "o número do sétimo filho", sym_heptagrama),
+            ("Olho", "a marca que revela a fera", sym_olho),
+            ("Roda", "o ciclo que marca as noites", sym_roda),
+            ("Gancho", "a armadilha que virou emblema", sym_gancho),
+            ("Nome", "a âncora que traz o homem de volta", sym_nome),
+        ],
+    ))
+
+    save("rituais-thiess.svg", flow(
+        "O lobo de Deus",
+        "Seis etapas do relato de Thiess, o Velho",
+        steps=[
+            ("Bebida", ["Na taverna, um", "estranho oferece", "a poção."]),
+            ("Bênção", ["Ele ensina a", "invocar o sol", "e a lua."]),
+            ("Noites", ["Santa Lúcia,", "Pentecostes e", "São João."]),
+            ("Pele", ["Os lobos vestem", "a pele e", "partem."]),
+            ("Descida", ["Entram no", "inferno invisível", "sob a terra."]),
+            ("Grão", ["Com chicotes de", "ferro, resgatam", "a colheita."]),
+        ],
+        note="Fonte: processo de Wenden, 1691–1692; Ginzburg e Lincoln, Old Thiess.",
+        note_title="O RITO SEGUNDO A CONFISSÃO",
+    ))
+
+    save("rituais-cronologia.svg", timeline(
+        "Do altar ao cinema",
+        "Dois mil e quinhentos anos de testemunhos",
+        [
+            ("c. 1500 a.C.", ["Altar de cinzas", "no Licaion"]),
+            ("c. 380 a.C.", ["Platão usa o", "lobo do tirano"]),
+            ("séc. I d.C.", ["Petrônio: o", "soldado lobo"]),
+            ("1188", ["Geraldo: lobos", "de Ossory"]),
+            ("1589", ["Stumpp e o", "cinto do diabo"]),
+            ("1691", ["Thiess, o lobo", "de Deus"]),
+            ("1865", ["Baring-Gould e", "a prata"]),
+            ("1941", ["O cinema fixa", "a lua cheia"]),
+        ],
+        note="Datas de composição e de processo; a arte nem sempre coincide com o texto",
     ))
 
     return made

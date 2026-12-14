@@ -47,6 +47,7 @@ import skyscraper_mitologia_hati  # noqa: E402
 import skyscraper_mitologia_hirpi  # noqa: E402
 import skyscraper_mitologia_lupercos  # noqa: E402
 import skyscraper_mitologia_onda2  # noqa: E402
+import skyscraper_rituais  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
@@ -65,6 +66,7 @@ _SKYSCRAPER = {
         + skyscraper_mitologia_hirpi.ARTICLES
         + skyscraper_mitologia_geri.ARTICLES
         + skyscraper_mitologia_hati.ARTICLES
+        + skyscraper_rituais.ARTICLES
     )
 }
 LORE = [_SKYSCRAPER.get(a["slug"], a) for a in LORE]
@@ -74,6 +76,7 @@ ARTICLES = (
     + blog_e.ARTICLES + blog_f.ARTICLES + blog_g.ARTICLES
     + blog_pilar.ARTICLES + blog_alquimia.ARTICLES + blog_alquimia_animais.ARTICLES
     + blog_alquimia_longo.ARTICLES + LORE
+    + skyscraper_rituais.ARTICLES
 )
 
 CATEGORIES = {
