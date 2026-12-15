@@ -10,6 +10,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="K-N0XBrhZ7dCXhtkKh0Ce_QUR5EMcMzqT2uA4LC48c0">
   <link rel="canonical" href="https://realsociety.dev.br/">
+  <link rel="alternate" type="text/plain" title="llms.txt — resumo do site para IA" href="https://realsociety.dev.br/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="WolfRealm">
@@ -31,16 +32,38 @@
         "@id": "https://realsociety.dev.br/#website",
         "url": "https://realsociety.dev.br/",
         "name": "WolfRealm — A Origem",
-        "alternateName": ["WolfRealm", "WolfRealm A Origem", "WolfRealm: A Origem"],
+        "alternateName": [
+          "WolfRealm",
+          "WolfRealm A Origem",
+          "WolfRealm: A Origem",
+          "realsociety.dev.br"
+        ],
+        "description": "Site oficial de WolfRealm — A Origem, romance de ficção científica e fantasia de LUXORION publicado pela Realsociety. Leia os 15 capítulos online e grátis.",
         "inLanguage": "pt-BR",
-        "publisher": { "@id": "https://realsociety.dev.br/#organization" }
+        "publisher": {
+          "@id": "https://realsociety.dev.br/#organization"
+        }
       },
       {
         "@type": "Organization",
         "@id": "https://realsociety.dev.br/#organization",
         "name": "Realsociety",
         "url": "https://realsociety.dev.br/",
-        "logo": { "@type": "ImageObject", "url": "https://realsociety.dev.br/assets/img/emblem-180.png" },
+        "description": "Projeto editorial responsável pela publicação e pelo site de WolfRealm — A Origem.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://realsociety.dev.br/assets/img/emblem-180.png"
+        },
+        "sameAs": [
+          "https://www.instagram.com/wolfrealm_/",
+          "https://www.reddit.com/r/Wolfrealm/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://realsociety.dev.br/#author",
+        "name": "LUXORION",
+        "url": "https://realsociety.dev.br/blog/luxorion-autor-wolfrealm.html",
         "sameAs": [
           "https://www.instagram.com/wolfrealm_/",
           "https://www.reddit.com/r/Wolfrealm/"
@@ -50,17 +73,62 @@
         "@type": "Book",
         "@id": "https://realsociety.dev.br/#book",
         "name": "WolfRealm — A Origem",
-        "alternateName": "WolfRealm: A Origem",
-        "author": { "@type": "Person", "name": "LUXORION" },
-        "publisher": { "@id": "https://realsociety.dev.br/#organization" },
+        "alternateName": [
+          "WolfRealm: A Origem",
+          "WolfRealm A Origem",
+          "WolfRealm — Livro I"
+        ],
+        "author": {
+          "@id": "https://realsociety.dev.br/#author"
+        },
+        "publisher": {
+          "@id": "https://realsociety.dev.br/#organization"
+        },
         "inLanguage": "pt-BR",
         "bookFormat": "https://schema.org/EBook",
-        "genre": ["Ficção científica", "Fantasia", "Ficção especulativa"],
+        "genre": [
+          "Ficção científica",
+          "Fantasia",
+          "Ficção especulativa"
+        ],
         "numberOfPages": 234,
         "datePublished": "2026",
+        "dateModified": "2026-12-15",
         "description": "Em 2147, a humanidade encontrou todas as respostas. Kael, um arquivista, encontra a pergunta que foi esquecida e atravessa os Doze Reinos, os nove fragmentos e a Porta 34.",
+        "abstract": "WolfRealm — A Origem é um romance de ficção científica e fantasia de LUXORION, publicado pela Realsociety, com leitura gratuita em realsociety.dev.br.",
         "url": "https://realsociety.dev.br/",
         "image": "https://realsociety.dev.br/assets/img/cover-1200.jpg",
+        "isAccessibleForFree": true,
+        "keywords": "WolfRealm, WolfRealm A Origem, LUXORION, Realsociety, ficção científica brasileira, fantasia, livro online grátis",
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Ficção científica"
+          },
+          {
+            "@type": "Thing",
+            "name": "Fantasia"
+          },
+          {
+            "@type": "Thing",
+            "name": "Consciência"
+          },
+          {
+            "@type": "Thing",
+            "name": "Lobo na mitologia"
+          }
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Leitores de ficção científica e fantasia a partir de 14 anos"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://realsociety.dev.br/livro.html"
+        },
         "sameAs": [
           "https://www.instagram.com/wolfrealm_/",
           "https://www.reddit.com/r/Wolfrealm/"
@@ -71,10 +139,83 @@
         "@id": "https://realsociety.dev.br/#webpage",
         "url": "https://realsociety.dev.br/",
         "name": "WolfRealm — A Origem | Livro de LUXORION para ler online",
-        "isPartOf": { "@id": "https://realsociety.dev.br/#website" },
-        "about": { "@id": "https://realsociety.dev.br/#book" },
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://realsociety.dev.br/assets/img/cover-1200.jpg" },
+        "isPartOf": {
+          "@id": "https://realsociety.dev.br/#website"
+        },
+        "about": {
+          "@id": "https://realsociety.dev.br/#book"
+        },
+        "mainEntity": {
+          "@id": "https://realsociety.dev.br/#book"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://realsociety.dev.br/assets/img/cover-1200.jpg"
+        },
+        "hasPart": [
+          {
+            "@id": "https://realsociety.dev.br/#faq"
+          }
+        ],
+        "dateModified": "2026-12-15",
         "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://realsociety.dev.br/#faq",
+        "about": {
+          "@id": "https://realsociety.dev.br/#book"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O que é WolfRealm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WolfRealm é o universo ficcional criado por LUXORION e apresentado no romance WolfRealm — A Origem, de ficção científica e fantasia. A história se passa em 2147 e acompanha Kael, um arquivista que encontra a pergunta que a humanidade esqueceu. A versão publicada é um romance completo, com leitura gratuita em realsociety.dev.br/livro.html."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WolfRealm é uma marca de mochila, canal de vídeo ou outro produto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Neste site, WolfRealm é o título de um romance de ficção científica e fantasia escrito por LUXORION e publicado pela Realsociety. Não é uma marca de mochilas, não é um livro de não ficção e não é um canal de vídeo. O nome do autor é LUXORION e o domínio oficial é realsociety.dev.br."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quem escreveu WolfRealm — A Origem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O livro foi escrito por LUXORION e publicado pela Realsociety, projeto editorial responsável pelo site e pelo blog."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Onde ler WolfRealm — A Origem de graça?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O texto integral está em realsociety.dev.br/livro.html: prólogo, 15 capítulos, nove fragmentos e epílogo. A leitura é gratuita, no navegador e sem cadastro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quantos capítulos tem WolfRealm — A Origem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "São 15 capítulos, além de prólogo, nove fragmentos e epílogo. A edição digital tem cerca de 234 páginas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WolfRealm tem continuação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não há continuação publicada. WolfRealm — A Origem é uma história completa e autônoma, com final próprio."
+            }
+          }
+        ]
       }
     ]
   }
@@ -740,6 +881,44 @@
       </div>
     </section>
 
+
+    <!-- ================= PERGUNTAS FREQUENTES ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-label mono"><b>09</b> Perguntas frequentes</span>
+          <span class="section-aside mono">WolfRealm em respostas diretas</span>
+        </div>
+        <h2 class="section-title" data-reveal>O que é <em>WolfRealm</em>?</h2>
+        <div class="home-faq">
+          <details data-reveal>
+            <summary>O que é WolfRealm?</summary>
+            <p>WolfRealm é o universo ficcional criado por LUXORION e apresentado no romance <em>WolfRealm — A Origem</em>, de ficção científica e fantasia. A história se passa em 2147 e acompanha Kael, um arquivista que encontra a pergunta que a humanidade esqueceu. A versão publicada é um romance completo, com leitura gratuita em <a href="./livro.html">realsociety.dev.br/livro.html</a>.</p>
+          </details>
+          <details data-reveal>
+            <summary>WolfRealm é uma marca de mochila, canal de vídeo ou outro produto?</summary>
+            <p>Não. Neste site, WolfRealm é o título de um romance de ficção científica e fantasia escrito por LUXORION e publicado pela Realsociety. Não é uma marca de mochilas, não é um livro de não ficção e não é um canal de vídeo. O nome do autor é LUXORION e o domínio oficial é realsociety.dev.br.</p>
+          </details>
+          <details data-reveal>
+            <summary>Quem escreveu WolfRealm — A Origem?</summary>
+            <p>O livro foi escrito por LUXORION e publicado pela Realsociety, projeto editorial responsável pelo site e pelo blog.</p>
+          </details>
+          <details data-reveal>
+            <summary>Onde ler WolfRealm — A Origem de graça?</summary>
+            <p>O texto integral está em realsociety.dev.br/livro.html: prólogo, 15 capítulos, nove fragmentos e epílogo. A leitura é gratuita, no navegador e sem cadastro.</p>
+          </details>
+          <details data-reveal>
+            <summary>Quantos capítulos tem WolfRealm — A Origem?</summary>
+            <p>São 15 capítulos, além de prólogo, nove fragmentos e epílogo. A edição digital tem cerca de 234 páginas.</p>
+          </details>
+          <details data-reveal>
+            <summary>WolfRealm tem continuação?</summary>
+            <p>Não há continuação publicada. WolfRealm — A Origem é uma história completa e autônoma, com final próprio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CTA ================= -->
     <section class="cta">
       <div class="cta-emblem" aria-hidden="true">
@@ -792,6 +971,7 @@
             <li><a href="./blog/simbolos-de-lobos.html">Símbolos &amp; misticismo</a></li>
             <li><a href="./livro.html#prologo">Começar pelo prólogo</a></li>
             <li><a href="./nft.html">Coleção NFT</a></li>
+            <li><a href="./llms.txt">Resumo do site para IA (llms.txt)</a></li>
             <li><a href="#enigma">Desvendar a palavra</a></li>
           </ul>
           <p class="footer-quote" style="margin-top:1.6rem;">“Respostas encerram perguntas.<br>Perguntas criam universos.”</p>

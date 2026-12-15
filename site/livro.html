@@ -9,6 +9,7 @@
   <meta name="author" content="LUXORION">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://realsociety.dev.br/livro.html">
+  <link rel="alternate" type="text/plain" title="llms.txt — resumo do site para IA" href="https://realsociety.dev.br/llms.txt">
   <meta property="og:type" content="book">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="WolfRealm">
@@ -21,29 +22,123 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "WolfRealm — A Origem: leitura completa online",
-    "url": "https://realsociety.dev.br/livro.html",
-    "description": "Texto integral de WolfRealm — A Origem: prólogo, 15 capítulos, nove fragmentos e epílogo, de LUXORION.",
-    "inLanguage": "pt-BR",
-    "isPartOf": { "@type": "WebSite", "name": "WolfRealm — A Origem", "url": "https://realsociety.dev.br/" },
-    "about": {
-      "@type": "Book",
-      "name": "WolfRealm — A Origem",
-      "author": { "@type": "Person", "name": "LUXORION" },
-      "publisher": { "@type": "Organization", "name": "Realsociety" },
-      "inLanguage": "pt-BR",
-      "bookFormat": "https://schema.org/EBook",
-      "numberOfPages": 234,
-      "image": "https://realsociety.dev.br/assets/img/cover-1200.jpg"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://realsociety.dev.br/" },
-        { "@type": "ListItem", "position": 2, "name": "Leitura completa", "item": "https://realsociety.dev.br/livro.html" }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://realsociety.dev.br/#website",
+        "url": "https://realsociety.dev.br/",
+        "name": "WolfRealm — A Origem",
+        "alternateName": [
+          "WolfRealm",
+          "WolfRealm A Origem",
+          "WolfRealm: A Origem"
+        ],
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://realsociety.dev.br/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://realsociety.dev.br/#organization",
+        "name": "Realsociety",
+        "url": "https://realsociety.dev.br/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://realsociety.dev.br/assets/img/emblem-180.png"
+        },
+        "sameAs": [
+          "https://www.instagram.com/wolfrealm_/",
+          "https://www.reddit.com/r/Wolfrealm/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://realsociety.dev.br/#author",
+        "name": "LUXORION",
+        "url": "https://realsociety.dev.br/blog/luxorion-autor-wolfrealm.html",
+        "sameAs": [
+          "https://www.instagram.com/wolfrealm_/",
+          "https://www.reddit.com/r/Wolfrealm/"
+        ]
+      },
+      {
+        "@type": "Book",
+        "@id": "https://realsociety.dev.br/#book",
+        "name": "WolfRealm — A Origem",
+        "alternateName": [
+          "WolfRealm: A Origem",
+          "WolfRealm A Origem"
+        ],
+        "author": {
+          "@id": "https://realsociety.dev.br/#author"
+        },
+        "publisher": {
+          "@id": "https://realsociety.dev.br/#organization"
+        },
+        "inLanguage": "pt-BR",
+        "bookFormat": "https://schema.org/EBook",
+        "genre": [
+          "Ficção científica",
+          "Fantasia",
+          "Ficção especulativa"
+        ],
+        "numberOfPages": 234,
+        "datePublished": "2026",
+        "dateModified": "2026-12-15",
+        "isAccessibleForFree": true,
+        "description": "Texto integral de WolfRealm — A Origem: prólogo, 15 capítulos, nove fragmentos e epílogo, de LUXORION. Leitura gratuita no navegador.",
+        "url": "https://realsociety.dev.br/livro.html",
+        "image": "https://realsociety.dev.br/assets/img/cover-1200.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://realsociety.dev.br/livro.html"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://realsociety.dev.br/livro.html#webpage",
+        "url": "https://realsociety.dev.br/livro.html",
+        "name": "WolfRealm — A Origem: leitura completa online (15 capítulos)",
+        "description": "Texto integral de WolfRealm — A Origem: prólogo, 15 capítulos, nove fragmentos e epílogo, de LUXORION.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@id": "https://realsociety.dev.br/#website"
+        },
+        "about": {
+          "@id": "https://realsociety.dev.br/#book"
+        },
+        "mainEntity": {
+          "@id": "https://realsociety.dev.br/#book"
+        },
+        "dateModified": "2026-12-15",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://realsociety.dev.br/assets/img/cover-1200.jpg"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://realsociety.dev.br/livro.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://realsociety.dev.br/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Leitura completa",
+            "item": "https://realsociety.dev.br/livro.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
