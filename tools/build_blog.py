@@ -51,6 +51,7 @@ import skyscraper_mitologia_lupercos  # noqa: E402
 import skyscraper_mitologia_onda2  # noqa: E402
 import skyscraper_rituais  # noqa: E402
 import skyscraper_seo_novo  # noqa: E402
+import seo_programatico  # noqa: E402
 import blog_wolfrealm_seo  # noqa: E402
 
 LORE = lore_common.build(
@@ -82,6 +83,7 @@ ARTICLES = (
     + blog_alquimia_longo.ARTICLES + LORE
     + skyscraper_rituais.ARTICLES
     + skyscraper_seo_novo.ARTICLES
+    + seo_programatico.ARTICLES
 )
 
 # Cluster WolfRealm: substitui os artigos de marca por versões expandidas e
@@ -91,6 +93,7 @@ _existing_slugs = {a["slug"] for a in ARTICLES}
 ARTICLES = [_WOLF_SEO.pop(a["slug"], a) for a in ARTICLES]
 ARTICLES += [_WOLF_SEO[s] for s in _WOLF_SEO if s not in _existing_slugs]
 ARTICLES = skyscraper_seo_novo.apply_ctr_fixes(ARTICLES)
+ARTICLES = seo_programatico.apply_quick_answers(ARTICLES)
 
 CATEGORIES = {
     "mitologia": "Mitologia dos Lobos",
@@ -159,7 +162,7 @@ HEAD = """<!doctype html>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bodoni-moda-latin-wght-normal-BIFT5Qnz.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css?v=20261210">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261214">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261215">
 {extra}  <script type="application/ld+json">
 {jsonld}
   </script>
@@ -211,29 +214,67 @@ FOOTER = """  <footer class="b-footer">
 
 
 def article_jsonld(a: dict, url: str) -> str:
-    data = [
+    page_id = url + "#webpage"
+    article_id = url + "#article"
+    crumbs_id = url + "#breadcrumb"
+    faq_id = url + "#faq"
+    graph = [
         {
-            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": f"{BASE}/#website",
+            "name": "WolfRealm — A Origem",
+            "url": f"{BASE}/",
+            "inLanguage": "pt-BR",
+            "publisher": {"@id": f"{BASE}/#organization"},
+        },
+        {
+            "@type": "Organization",
+            "@id": f"{BASE}/#organization",
+            "name": "Realsociety",
+            "url": f"{BASE}/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": f"{BASE}/assets/img/emblem-180.png",
+            },
+        },
+        {
+            "@type": "Person",
+            "@id": f"{BASE}/#author",
+            "name": AUTHOR,
+            "url": f"{BASE}/",
+        },
+        {
+            "@type": "WebPage",
+            "@id": page_id,
+            "url": url,
+            "name": a["seo_title"],
+            "description": a["desc"],
+            "inLanguage": "pt-BR",
+            "isPartOf": {"@id": f"{BASE}/#website"},
+            "about": {"@id": article_id},
+            "breadcrumb": {"@id": crumbs_id},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": f"{BASE}/assets/img/cover-1200.jpg"},
+            "hasPart": [{"@id": faq_id}] if a.get("faq") else [],
+        },
+        {
             "@type": "Article",
+            "@id": article_id,
             "headline": a["title"],
             "description": a["desc"],
             "datePublished": a["date"],
             "dateModified": a["date"],
             "inLanguage": "pt-BR",
-            "author": {"@type": "Person", "name": AUTHOR},
-            "publisher": {
-                "@type": "Organization",
-                "name": "Realsociety",
-                "logo": {"@type": "ImageObject", "url": f"{BASE}/assets/img/emblem-180.png"},
-            },
-            "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+            "author": {"@id": f"{BASE}/#author"},
+            "publisher": {"@id": f"{BASE}/#organization"},
+            "isPartOf": {"@id": page_id},
+            "mainEntityOfPage": {"@id": page_id},
             "image": [f"{BASE}/assets/img/cover-1200.jpg"],
             "articleSection": CATEGORIES[a["category"]],
             "keywords": ", ".join(a["keywords"]),
         },
         {
-            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
+            "@id": crumbs_id,
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
                 {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE}/blog/"},
@@ -242,9 +283,11 @@ def article_jsonld(a: dict, url: str) -> str:
         },
     ]
     if a.get("faq"):
-        data.append({
-            "@context": "https://schema.org",
+        graph.append({
             "@type": "FAQPage",
+            "@id": faq_id,
+            "about": {"@id": article_id},
+            "isPartOf": {"@id": page_id},
             "mainEntity": [
                 {
                     "@type": "Question",
@@ -254,8 +297,7 @@ def article_jsonld(a: dict, url: str) -> str:
                 for q, ans in a["faq"]
             ],
         })
-    return json.dumps(data, ensure_ascii=False, indent=2)
-
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 def hub_url(key: str) -> str:
     return f"./{HUBS[key][0]}.html"
@@ -363,6 +405,29 @@ def related_for(a: dict) -> list[dict]:
 def render_article(a: dict) -> str:
     url = f"{BASE}/blog/{a['slug']}.html"
     body_blocks = list(a["body"])
+    toc = []
+    used: set[str] = set()
+    long_form = sum(len(re.sub(r"<[^>]+>", " ", b).split()) for b in body_blocks) >= 1500
+    if long_form:
+        for i, block in enumerate(body_blocks):
+            m = re.match(r"\s*<h2>(.*?)</h2>\s*$", block, re.S)
+            if not m:
+                continue
+            text = re.sub(r"<[^>]+>", "", m.group(1))
+            base_anchor = "sec-" + re.sub(
+                r"[^a-z0-9]+", "-",
+                unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower(),
+            ).strip("-")[:60]
+            anchor = base_anchor
+            n = 2
+            while anchor in used:
+                anchor = f"{base_anchor}-{n}"
+                n += 1
+            used.add(anchor)
+            body_blocks[i] = block.replace("<h2>", f'<h2 id="{anchor}">', 1)
+            toc.append((anchor, text))
+        if len(toc) < 4:
+            toc = []
     if a.get("image"):
         fig = (
             f'<figure class="b-figure"><img src="../assets/img/{a["image"]}-1200.webp" '
@@ -373,6 +438,29 @@ def render_article(a: dict) -> str:
         )
         body_blocks.insert(1, fig)
     body = "\n".join("      " + block for block in body_blocks)
+    quick_html = ""
+    if a.get("quick_answer"):
+        qa = a["quick_answer"]
+        answer = qa["a"]
+        if not answer.lstrip().startswith("<"):
+            answer = esc(answer)
+        quick_html = (
+            f'\n      <section class="b-quick" aria-label="Resposta rápida">'
+            f'<p class="b-quick-label">Resposta rápida</p>'
+            f'<h2>{esc(qa["q"])}</h2><p>{answer}</p></section>'
+        )
+    toc_html = ""
+    if toc:
+        toc_items = "\n".join(
+            f'          <li><a href="#{anchor}">{esc(text)}</a></li>' for anchor, text in toc
+        )
+        toc_html = f"""
+      <nav class="b-toc" aria-label="Nesta página">
+        <p class="b-toc-title">Nesta página</p>
+        <ol>
+{toc_items}
+        </ol>
+      </nav>"""
     faq_html = ""
     if a.get("faq"):
         items = "\n".join(
@@ -388,6 +476,13 @@ def render_article(a: dict) -> str:
     rel = "\n".join(
         f'          <li><a href="./{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related_for(a)
     )
+    if a["category"] in HUBS:
+        pillar_html = (
+            f'\n        <p class="b-pillar">Guia pilar: <a href="{hub_url(a["category"])}">'
+            f'{CATEGORIES[a["category"]]}</a> — todos os artigos do dossiê.</p>'
+        )
+    else:
+        pillar_html = '\n        <p class="b-pillar">Guia pilar: <a href="./index.html">todos os artigos do blog</a>.</p>'
     extra = ""
     return (
         HEAD.format(
@@ -411,6 +506,7 @@ def render_article(a: dict) -> str:
       <p class="b-kicker">{CATEGORIES[a['category']]} · {pretty_date(a['date'])} · {reading_time(a['body'])} min de leitura</p>
       <h1>{esc(a['title'])}</h1>
       <p class="b-lede">{a['desc']}</p>
+{quick_html}{toc_html}
 
       <div class="b-body">
 {body}
@@ -429,14 +525,13 @@ def render_article(a: dict) -> str:
         <h2>Continue explorando</h2>
         <ul>
 {rel}
-        </ul>
+        </ul>{pillar_html}
       </section>
     </article>
   </main>
 """
         + FOOTER.format(author=AUTHOR)
     )
-
 
 def render_index() -> str:
     url = f"{BASE}/blog/"
