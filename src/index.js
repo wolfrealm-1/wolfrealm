@@ -4,9 +4,19 @@
 //   /        -> /index.html
 //   /livro   -> /livro.html
 // Qualquer outro caminho sem extensão tenta o mesmo nome com ".html".
+// Também consolida o domínio canônico: www -> apex e http -> https.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Domínio canônico: https://realsociety.dev.br (sem www).
+    if (url.hostname.startsWith("www.") || url.protocol !== "https:") {
+      const canonical = new URL(url);
+      canonical.protocol = "https:";
+      canonical.hostname = url.hostname.replace(/^www\./, "");
+      return Response.redirect(canonical.toString(), 301);
+    }
+
     let path = url.pathname;
 
     if (path === "/" || path.endsWith("/")) {

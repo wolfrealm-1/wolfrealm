@@ -50,6 +50,7 @@ import skyscraper_mitologia_hirpi  # noqa: E402
 import skyscraper_mitologia_lupercos  # noqa: E402
 import skyscraper_mitologia_onda2  # noqa: E402
 import skyscraper_rituais  # noqa: E402
+import blog_wolfrealm_seo  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
@@ -80,6 +81,13 @@ ARTICLES = (
     + blog_alquimia_longo.ARTICLES + LORE
     + skyscraper_rituais.ARTICLES
 )
+
+# Cluster WolfRealm: substitui os artigos de marca por versões expandidas e
+# acrescenta artigos novos de cauda longa (mesma URL quando o slug já existia).
+_WOLF_SEO = {a["slug"]: a for a in blog_wolfrealm_seo.ARTICLES}
+_existing_slugs = {a["slug"] for a in ARTICLES}
+ARTICLES = [_WOLF_SEO.pop(a["slug"], a) for a in ARTICLES]
+ARTICLES += [_WOLF_SEO[s] for s in _WOLF_SEO if s not in _existing_slugs]
 
 CATEGORIES = {
     "mitologia": "Mitologia dos Lobos",
@@ -572,10 +580,10 @@ def render_llms() -> str:
 
 def render_sitemap() -> str:
     entries = [
-        ("https://realsociety.dev.br/", "2026-12-06", "monthly", "1.0"),
-        ("https://realsociety.dev.br/livro.html", "2026-12-06", "monthly", "0.9"),
-        ("https://realsociety.dev.br/nft.html", "2026-12-06", "monthly", "0.8"),
-        ("https://realsociety.dev.br/blog/", "2026-12-06", "weekly", "0.9"),
+        ("https://realsociety.dev.br/", "2026-12-15", "weekly", "1.0"),
+        ("https://realsociety.dev.br/livro.html", "2026-12-15", "monthly", "0.9"),
+        ("https://realsociety.dev.br/nft.html", "2026-12-15", "monthly", "0.8"),
+        ("https://realsociety.dev.br/blog/", "2026-12-15", "weekly", "0.9"),
     ]
     for key in HUBS:
         entries.append((f"https://realsociety.dev.br/blog/{HUBS[key][0]}.html", "2026-12-07", "weekly", "0.8"))

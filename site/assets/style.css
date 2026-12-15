@@ -893,6 +893,36 @@ body.cursor-hover .cursor-dot { opacity: 0; }
   color: var(--smoke);
 }
 
+/* ---------- guide links (homepage) ---------- */
+.guide-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 2.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line-soft);
+}
+.guide-links li { border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.guide-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.25rem 1.4rem;
+  color: var(--paper);
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.guide-links a:hover { background: var(--gold); color: var(--ink); }
+.guide-links strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; letter-spacing: -0.01em; }
+.guide-links span { font-size: 0.82rem; color: var(--paper-55); line-height: 1.5; }
+.guide-links a:hover span { color: var(--ink); }
+@media (max-width: 860px) {
+  .guide-links { grid-template-columns: 1fr; }
+}
+
 /* ---------- characters ---------- */
 .char-grid {
   display: grid;

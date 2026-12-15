@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://realsociety.dev.br/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://realsociety.dev.br/livro.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://realsociety.dev.br/nft.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://realsociety.dev.br/blog/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -53,6 +53,84 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/o-que-e-wolfrealm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/resumo-wolfrealm-a-origem.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/personagens-de-wolfrealm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/ordem-de-leitura-wolfrealm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/guia-dos-capitulos.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/perguntas-frequentes-wolfrealm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/leitura-gratuita-no-navegador.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/wolfrealm-a-origem-quantos-capitulos-e-paginas.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/wolfrealm-a-origem-vale-a-pena.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/luxorion-autor-wolfrealm.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/wolfrealm-a-origem-onde-ler-e-baixar-pdf.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/wolfrealm-comunidade-reddit-instagram.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://realsociety.dev.br/blog/wolfrealm-continuacao-livro-2.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://realsociety.dev.br/blog/geri-e-freki-os-lobos-que-comem-com-odin.html</loc>
@@ -181,12 +259,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://realsociety.dev.br/blog/o-que-e-wolfrealm.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://realsociety.dev.br/blog/ficcao-especulativa-inteligencia-artificial-consciencia.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -195,12 +267,6 @@
   <url>
     <loc>https://realsociety.dev.br/blog/o-que-e-ficcao-especulativa.html</loc>
     <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/resumo-wolfrealm-a-origem.html</loc>
-    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -421,12 +487,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://realsociety.dev.br/blog/leitura-gratuita-no-navegador.html</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://realsociety.dev.br/blog/vanagandr-o-nome-que-os-deuses-evitavam-dizer.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -477,12 +537,6 @@
   <url>
     <loc>https://realsociety.dev.br/blog/loki-pai-de-lobos-o-que-a-paternidade-revela.html</loc>
     <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/personagens-de-wolfrealm.html</loc>
-    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -805,20 +859,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://realsociety.dev.br/blog/ordem-de-leitura-wolfrealm.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://realsociety.dev.br/blog/o-lobo-nos-proverbios-eslavos.html</loc>
     <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/guia-dos-capitulos.html</loc>
-    <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -843,12 +885,6 @@
   <url>
     <loc>https://realsociety.dev.br/blog/ergenekon-a-saida-do-vale-fechado-pelas-montanhas.html</loc>
     <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://realsociety.dev.br/blog/perguntas-frequentes-wolfrealm.html</loc>
-    <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
