@@ -50,6 +50,7 @@ import skyscraper_mitologia_hirpi  # noqa: E402
 import skyscraper_mitologia_lupercos  # noqa: E402
 import skyscraper_mitologia_onda2  # noqa: E402
 import skyscraper_rituais  # noqa: E402
+import skyscraper_seo_novo  # noqa: E402
 import blog_wolfrealm_seo  # noqa: E402
 
 LORE = lore_common.build(
@@ -80,6 +81,7 @@ ARTICLES = (
     + blog_pilar.ARTICLES + blog_alquimia.ARTICLES + blog_alquimia_animais.ARTICLES
     + blog_alquimia_longo.ARTICLES + LORE
     + skyscraper_rituais.ARTICLES
+    + skyscraper_seo_novo.ARTICLES
 )
 
 # Cluster WolfRealm: substitui os artigos de marca por versões expandidas e
@@ -88,6 +90,7 @@ _WOLF_SEO = {a["slug"]: a for a in blog_wolfrealm_seo.ARTICLES}
 _existing_slugs = {a["slug"] for a in ARTICLES}
 ARTICLES = [_WOLF_SEO.pop(a["slug"], a) for a in ARTICLES]
 ARTICLES += [_WOLF_SEO[s] for s in _WOLF_SEO if s not in _existing_slugs]
+ARTICLES = skyscraper_seo_novo.apply_ctr_fixes(ARTICLES)
 
 CATEGORIES = {
     "mitologia": "Mitologia dos Lobos",
