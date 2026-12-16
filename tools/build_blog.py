@@ -58,6 +58,7 @@ import blog_comparativos  # noqa: E402
 import blog_comparativos2  # noqa: E402
 import skyscraper_lobisomem_fc  # noqa: E402
 import blog_satelites  # noqa: E402
+import blog_expansao3  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
@@ -91,6 +92,7 @@ ARTICLES = (
     + skyscraper_reino_lobos.ARTICLES
     + blog_comparativos.ARTICLES
     + blog_comparativos2.ARTICLES
+    + blog_expansao3.ARTICLES
     + skyscraper_lobisomem_fc.ARTICLES
     + seo_programatico.ARTICLES
 )

@@ -1,0 +1,90 @@
+{{Obra de ficção
+| título = WolfRealm — A Origem
+| autor = LUXORION
+| editora = Realsociety
+| ano = 2026
+| idioma = Português do Brasil
+| gênero = Ficção científica, fantasia, ficção especulativa
+| estrutura = Prólogo, 15 capítulos, 9 fragmentos e epílogo
+| páginas = cerca de 234 (edição digital)
+| leitura = Gratuita online em https://realsociety.dev.br/livro.html
+}}
+
+'''WolfRealm — A Origem''' é um romance de [[ficção científica]] e [[fantasia]] escrito por LUXORION e publicado pela Realsociety em 2026. A história se passa em 2147, na Megacidade Atlântica Sul, e acompanha Kael, um arquivista de dezessete anos que encontra um arquivo sem origem chamado WOLFREALM_0001 e descobre que uma pergunta foi apagada da história da humanidade.
+
+A obra integra o universo de '''WolfRealm''', que também recebe o nome simbólico de '''Reino dos Lobos'''. O livro está disponível para leitura gratuita no navegador, sem cadastro, em [https://realsociety.dev.br/livro.html realsociety.dev.br/livro.html].
+
+== Sinopse ==
+Em 2147, a humanidade atravessou a Era da Resposta: a ciência, os dados e as inteligências artificiais resolveram a fome, as doenças e quase todos os conflitos. Numa civilização que já não precisa perguntar nada, Kael, arquivista da Megacidade Atlântica Sul, encontra um registro sem autor e sem assinatura chamado WOLFREALM_0001. Dentro dele, um lobo com olhos de estrelas e uma pergunta esquecida.
+
+Na manhã seguinte, todas as inteligências artificiais do planeta ficam em silêncio por sete segundos. A busca de Kael o leva pelos fragmentos de um enigma, pela cidade apagada de NEXUS-0, pela sociedade secreta dos Fundadores e pela história dos Doze Reinos.
+
+== Personagens ==
+* '''Kael''' — protagonista; arquivista e Portador dos Fragmentos. Faz perguntas por hábito e nota inconsistências em registros.
+* '''O Primeiro Lobo''' — "o primeiro eco da primeira pergunta"; aparece em sonho, imagem e, por fim, como alguém.
+* '''O Arquivista''' — guardião dos livros; a função que dá acesso e risco a Kael.
+* '''A Mulher da Sociedade Real''' — guardiã do conhecimento; sabe o custo de revelar cedo demais.
+* '''O Homem Sem Nome''' — forasteiro que encontrou cinco fragmentos e antecipa o sétimo.
+* '''A Fonte''' — o antes de tudo; fez a primeira pergunta.
+* '''Fundadores''' — sociedade antiga que decidiu o que a humanidade deveria esquecer.
+* '''Sociedade dos Adormecidos''' — herdeiros operacionais dos Fundadores.
+* '''Observadores''' — presença antiga que observa através das pessoas e deixa a instrução da Porta 34.
+
+== Os Doze Reinos ==
+Os Doze Reinos são princípios com trono, não nações com fronteiras. Seis coroas primordiais e seis coroas de caçadores foram separadas pela Grande Separação.
+
+{| class="wikitable"
+! Coroa !! Epíteto !! Domínio
+|-
+| Luxorion || Imperador da Luz Primordial || Ordem, possibilidades, futuros
+|-
+| Umbraeon || O Devorador de Realidades || Abismo, encerramento
+|-
+| Noxevar || Senhor do Tempo e Destino || Tempo, destino
+|-
+| Pyraxis || Portador da Chama Eterna || Transformação, renascimento
+|-
+| Astralion || Tecelão dos Mundos Celestiais || Caminhos entre dimensões
+|-
+| Vyridan || Guardião da Vida Eterna || Vida, resistência ao caos
+|-
+| Solaris Fang || Portador do Sol Eterno || Sol, energia
+|-
+| Void Howler || Habitante do Vazio || Vazio, segredos
+|-
+| Forest Queen || Rainha da Floresta Encantada || Equilíbrio, harmonia
+|-
+| Neon Clash || Caçador do Futuro || Tecnologia, cidades
+|-
+| Terra Fang || Devorador de Impérios || Matéria, força
+|-
+| Celestial Howler || Portador da Lua e das Estrelas || Sonhos, profecias
+|}
+
+Há ainda um décimo terceiro trono, '''Aetherion''', o Reino da Consciência Viva, ausente dos registros. Seu símbolo era um lobo envolto por um círculo infinito. O trono está vazio.
+
+== Enigma dos nove fragmentos ==
+Nove fragmentos funcionam como anexos de um arquivo maior. Cada um carrega uma letra e uma pista; lidos em ordem, formam uma palavra de onze caracteres — a fechadura, não o tesouro. A sequência '''13 — 21 — 34 — ?''' organiza o raciocínio. Os fragmentos apontam para a Porta 34 e para a Última Letra.
+
+== Lugares ==
+* '''Megacidade Atlântica Sul''' — cidade de Kael em 2147, administrada por inteligências artificiais.
+* '''NEXUS-0''' — cidade inteira removida dos registros oficiais.
+* '''Rede Global''' — rede que administra o mundo; guarda setores esquecidos.
+* '''Sociedade Real''' — biblioteca viva sob a cidade.
+* '''Porta 34''' — a porta que falta num prédio de trinta e três portas.
+
+== Temas ==
+* O Reino dos Lobos não é um lugar: é uma forma de olhar — farejar o que foi apagado.
+* Consciência é relação: nenhuma mente existe sozinha.
+* A pergunta vale mais que a resposta: respostas encerram; perguntas abrem portas.
+
+== Publicação e formatos ==
+O livro é publicado apenas em HTML, para leitura gratuita online. Não há PDF, EPUB, audiolivro, filme ou série oficiais até dezembro de 2026.
+
+== Ver também ==
+* [https://realsociety.dev.br/ Site oficial de WolfRealm]
+* [https://realsociety.dev.br/livro.html Leitura completa]
+* [https://realsociety.dev.br/blog/wiki-wolfrealm.html Wiki de WolfRealm no site oficial]
+
+== Categorias ==
+[[Categoria:Livros]] [[Categoria:Ficção científica]] [[Categoria:Fantasia]] [[Categoria:Literatura brasileira]]
