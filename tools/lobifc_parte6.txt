@@ -1,0 +1,43 @@
+<h2>Checklist de coerência para o seu lobisomem</h2>
+
+<p>Antes de começar a escrever, responda estas perguntas em uma página. Se a resposta for “não sei”, o leitor vai sentir. <strong>Origem:</strong> como se pega? A condição é contagiosa, hereditária, acidental, voluntária ou tecnológica? <strong>Gatilho:</strong> o que faz a transformação começar? Existe algum período de aviso? <strong>Duração:</strong> quanto tempo dura a forma de lobo? O que a encerra? <strong>Forma:</strong> o personagem vira lobo completo, híbrido bípede, criatura gigante ou algo intermediário? <strong>Consciência:</strong> o que ele pensa e lembra durante e depois? <strong>Custo:</strong> o que ele perde a cada transformação — energia, memória, tempo de vida, relações?</p>
+
+<p>Continue com as perguntas sociais. <strong>Registro:</strong> o Estado sabe que lobisomens existem? Existe cadastro, exame ou lei? <strong>Tratamento:</strong> existe remédio, cura ou contenção? Quem tem acesso? <strong>Estigma:</strong> como a família, a escola, o trabalho e a religião tratam a condição? <strong>Economia:</strong> quem lucra com os lobisomens? Laboratórios, seguradoras, indústria de segurança, mercado negro de cura? <strong>História:</strong> existe um primeiro lobisomem conhecido? Como a sociedade explica o fenômeno? <strong>Inimigo:</strong> quem caça os lobisomens? Um órgão público, uma empresa, uma milícia, uma igreja?</p>
+
+<p>Por último, as perguntas de trama. <strong>Desejo:</strong> o que o personagem quer — curar-se, ser aceito, controlar-se, vingar-se, proteger alguém? <strong>Medo:</strong> o que ele teme perder? <strong>Escolha:</strong> qual é a decisão impossível que ele terá de tomar? <strong>Espelho:</strong> qual problema real do mundo contemporâneo a condição representa? <strong>Cena-chave:</strong> qual é a transformação mais importante da história e por que ela muda tudo? Se você responder a essas três listas, terá em mãos um documento de mundo mais completo do que muitos manuscritos publicados.</p>
+
+<h2>Como o folclore e a ficção científica se alimentam</h2>
+
+<p>Existe uma tentação de tratar folclore e ficção científica como opostos: um é superstição, o outro é razão. A relação real é mais interessante. O folclore é um reservatório de imagens e medos que a ficção científica reutiliza; a ficção científica, por sua vez, devolve ao folclore novas imagens, que voltam a circular como se fossem antigas. A bala de prata é um bom exemplo: sua associação com lobisomens se consolidou na ficção do século XX, mas hoje muita gente a toma por crença medieval. O mesmo vale para a lua cheia como gatilho obrigatório e para a mordida como contágio. A ficção não só herdou o mito; ela o reescreveu.</p>
+
+<p>Isso tem uma consequência prática para quem escreve. O autor não precisa ser arqueólogo do folclore para escrever uma boa história, mas ganha muito quando conhece as camadas antigas e escolhe conscientemente o que manter e o que descartar. Um lobisomem que não obedece à lua cheia pode ser mais assustador do que um que obedece, desde que o texto explique por quê. Um lobisomem que não teme a prata pode ser mais interessante se a prata for substituída por algo que faça sentido no mundo: uma frequência, um inibidor, uma promessa.</p>
+
+<p>A ficção científica também ajuda a preservar o mito em uma época que desconfia do sobrenatural. Muitos leitores não acreditam em maldições, mas acreditam em laboratórios que fazem coisas sem pensar nas consequências. Não acreditam em lobisomens, mas acreditam em doenças raras e em estigmas. Não acreditam em magia, mas acreditam em algoritmos que decidem por nós. Ao traduzir o mito para essa linguagem, a ficção científica mantém vivo o que o mito sempre fez: dar forma aos nossos medos.</p>
+
+<h2>Lobisomem, memória e arquivo: a proposta de WolfRealm</h2>
+
+<p>Entre as muitas direções que o lobisomem pode tomar na ficção científica, uma das mais originais é tratá-lo como <strong>questão de memória</strong>. Em <strong>WolfRealm — A Origem</strong>, o <strong>Reino dos Lobos</strong> não é um território nem uma maldição: é a faculdade de perceber o que foi apagado. Os Doze Reinos, as Doze Coroas e o enigma dos nove fragmentos formam uma estrutura em que o passado não é um dado estável, mas algo que precisa ser farejado. O lobo, nesse contexto, é a figura do leitor: aquele que desconfia das respostas prontas e procura o que falta.</p>
+
+<p>Essa abordagem conversa com a ficção científica contemporânea de várias maneiras. Ela lembra as histórias de arquivos e inteligência artificial, em que a pergunta é quem controla a memória coletiva. Lembra também as narrativas de resistência, em que lembrar é um ato político. E lembra os livros de mistério, em que cada pista parece confirmar uma versão e logo depois a desmente. O leitor que gosta de lobisomens encontrará no livro uma criatura diferente: não um monstro que ataca, mas um símbolo que investiga.</p>
+
+<p>Para quem pesquisa o tema, o universo de WolfRealm oferece várias portas de entrada. O artigo sobre o <strong>Reino dos Lobos</strong> explica o núcleo simbólico do livro. O dossiê de <strong>ficção científica</strong> reúne verbetes sobre lobos clonados, consciência artificial, matilhas como rede e o bestiário de 2147. Os <strong>comparativos</strong> colocam lobos e lobisomens contra outras criaturas em duelos de força, velocidade e fraqueza. E o livro completo está aberto no navegador, sem cadastro, para quem quiser ler a história inteira.</p>
+
+<h2>Perguntas que todo leitor faz sobre lobisomem na ficção científica</h2>
+
+<p><strong>Lobisomem é ficção científica ou fantasia?</strong> Depende da explicação. Se a transformação tem causa natural, tecnológica ou biológica, a história pertence à ficção científica; se depende de maldição, magia ou intervenção divina, pertence à fantasia. Muitas obras misturam os dois gêneros, e WolfRealm — A Origem é um exemplo disso.</p>
+
+<p><strong>Qual é o melhor lobisomem da ficção científica?</strong> Não existe resposta única. O Homem Lobo (1941) é o modelo clássico; Um Lobisomem Americano em Londres (1981) tem a transformação mais celebrada; Underworld transformou o mito em ficção científica de ação; Lobisomem: O Apocalipse deu ao tema um sistema de regras completo. Para quem gosta de literatura, O Lobisomem de Paris é uma referência importante.</p>
+
+<p><strong>Um lobisomem pode ser curado?</strong> No folclore, depende da versão. Na ficção científica, a cura costuma ser possível, mas com custo: apaga a memória, enfraquece o corpo, exige um doador, depende de um medicamento caro. A cura impossível é uma das melhores fontes de conflito do gênero.</p>
+
+<p><strong>O que a ciência diz sobre lobisomens?</strong> A ciência não reconhece a licantropia como transformação física. Reconhece, porém, a licantropia clínica como delírio, e conhece doenças e fenômenos que inspiraram o mito, como a raiva. A ficção científica usa esses elementos como base de verossimilhança.</p>
+
+<p><strong>Por que o lobo é símbolo de força e de medo ao mesmo tempo?</strong> Porque é um predador social, leal ao grupo e perigoso para quem está fora dele. Essa combinação — pertencimento e ameaça — é o que faz do lobo uma imagem tão poderosa em mitos, religiões, marcas e histórias de ficção científica.</p>
+
+<h2>Conclusão: o lobo que fareja o futuro</h2>
+
+<p>O lobisomem na ficção científica é, no fundo, uma pergunta sobre limites. Até onde vai o corpo? Até onde vai a memória? Até onde vai a escolha? A ciência moderna deu ao mito um vocabulário novo — gene, vírus, príon, algoritmo, rede —, mas não respondeu às perguntas antigas. Por isso o lobo continua voltando: porque ainda temos medo de perder o controle, de esquecer quem somos e de descobrir que existe algo em nós que não obedece.</p>
+
+<p>Para o escritor, o leitor e o pesquisador, este guia deixa uma sugestão prática. Escolha uma regra, uma forma e um custo. Construa o lobisomem a partir de uma pergunta real. E lembre-se de que o melhor monstro é aquele que diz algo sobre nós. O lobo que uiva na lua é apenas o começo; o lobo que fareja o que foi apagado é o que continua nos assombrando — e é exatamente esse o lobo que <strong>WolfRealm — A Origem</strong> convida o leitor a seguir.</p>
+
+<p>Se você chegou até aqui, já tem um mapa: sabe de onde vem o mito, que obras o moldaram, como a ciência o reinterpreta e como criar o seu próprio. O próximo passo é ler. Abra o livro em realsociety.dev.br/livro.html, comece pelo prólogo e siga o rastro. E se quiser continuar a pesquisa, explore o dossiê de ficção científica, os comparativos e o guia do Reino dos Lobos. O lobo está farejando; falta apenas decidir se você vai segui-lo.</p>
