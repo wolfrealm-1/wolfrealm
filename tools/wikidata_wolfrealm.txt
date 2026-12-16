@@ -1,0 +1,78 @@
+# Wikidata — dados prontos para WolfRealm e LUXORION
+
+A Wikidata alimenta o Knowledge Graph do Google. Criar um item exige conta
+própria e, sobretudo, critérios de notabilidade: fontes independentes que
+falem da obra ou do autor. Sem isso, o item pode ser apagado. Use este arquivo
+como roteiro quando tiver conta e fontes.
+
+Links úteis:
+- Criar item: https://www.wikidata.org/wiki/Special:NewItem
+- Buscar itens existentes: https://www.wikidata.org/w/index.php?search=WolfRealm&ns0=1
+- Critérios de notabilidade: https://www.wikidata.org/wiki/Wikidata:Notability
+
+## Item 1 — WolfRealm — A Origem (livro)
+
+Rótulo (pt): WolfRealm — A Origem
+Rótulo (en): WolfRealm — A Origem
+Descrição (pt): romance de ficção científica e fantasia de LUXORION, publicado pela Realsociety
+Descrição (en): science fiction and fantasy novel by LUXORION
+Aliases (pt): WolfRealm; WolfRealm: A Origem; WolfRealm A Origem; Reino dos Lobos (título simbólico)
+
+Declarações sugeridas:
+- P31 (instância de): Q7725634 (obra literária) — ou Q8261 (romance), se houver referência
+- P1476 (título): WolfRealm — A Origem
+- P50 (autor): item de LUXORION (criar depois do Item 2)
+- P123 (editora): item Realsociety (criar depois do Item 3)
+- P407 (língua da obra): Q5146 (português do Brasil) ou Q1412 (português)
+- P136 (gênero): Q24925 (ficção científica) e Q8261? Usar Q1200651 (fantasia) se existir
+- P577 (data de publicação): 2026
+- P953 (URL completa da obra): https://realsociety.dev.br/livro.html
+- P1680? Não. Usar P1243? Não.
+- P6108 (URL do site oficial)? Verificar propriedade correta; alternativa: P856 (site oficial): https://realsociety.dev.br/
+- P275 (licença): indicar leitura gratuita no navegador; se não houver licença aberta, não preencher
+- P144 (obra derivada): não
+- P155/P156: não
+
+Fontes a colocar como referências (S244):
+- Página oficial da obra: https://realsociety.dev.br/livro.html
+- Página do autor: https://realsociety.dev.br/blog/luxorion-autor-wolfrealm.html
+- Eventual cobertura independente (resenha, notícia, entrevista) — necessária para notabilidade
+
+## Item 2 — LUXORION (autor)
+
+Rótulo: LUXORION
+Descrição: autor brasileiro de ficção científica e fantasia
+Declarações:
+- P31: Q36180 (escritor) ou Q482980 (autor)
+- P407: português do Brasil
+- P856 (site oficial): https://realsociety.dev.br/
+- P2002 (conta no X/Twitter): só se existir
+- P2003 (Instagram): usar o perfil real, se disponível
+- P2397 (canal no YouTube): só se existir
+- P4033? Não.
+
+Obs.: “LUXORION” é também o nome de uma das Doze Coroas do universo. A
+descrição deve deixar claro que é o nome autoral do autor de WolfRealm — A
+Origem. Evite dados pessoais sem fonte.
+
+## Item 3 — Realsociety (editora / projeto editorial)
+
+Rótulo: Realsociety
+Descrição: projeto editorial de ficção especulativa em português, responsável por WolfRealm — A Origem
+Declarações:
+- P31: Q2085381 (editora) ou Q1328251? Verificar
+- P856: https://realsociety.dev.br/
+- P2003 (Instagram): https://www.instagram.com/wolfrealm_/
+- P112? Não.
+
+## Ordem recomendada
+1) Criar o item de LUXORION com fonte na página oficial do autor.
+2) Criar o item da Realsociety com fonte no site.
+3) Criar o item de WolfRealm — A Origem e ligar autor (P50) e editora (P123).
+4) Adicionar sameAs nos JSON-LD do site com as URLs dos itens criados.
+
+## Se o item for recusado
+Isso é comum para obras independentes. Alternativas:
+- Reunir cobertura externa primeiro (resenhas, entrevistas, podcasts transcritos).
+- Depositar um ensaio/guia no Zenodo com DOI (ver tools/zenodo_deposito.md).
+- Publicar páginas de autor em Archive.org, Goodreads, Skoob e Wattpad quando tiver conta.

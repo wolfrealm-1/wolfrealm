@@ -316,6 +316,26 @@
     });
   }
 
+  /* ---------- prefetch de links internos ---------- */
+  const prefetched = {};
+  const prefetch = (href) => {
+    if (!href || prefetched[href]) return;
+    if (!/^(\.{0,2}\/|\/)/.test(href) || href.indexOf("#") === 0) return;
+    prefetched[href] = true;
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = href;
+    document.head.appendChild(link);
+  };
+  document.addEventListener(
+    "mouseover",
+    (e) => {
+      const a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (a) prefetch(a.getAttribute("href"));
+    },
+    { passive: true }
+  );
+
   /* ---------- current year ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = String(new Date().getFullYear())));
 })();

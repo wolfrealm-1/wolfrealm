@@ -27,6 +27,8 @@ HUBS = {
            "Dossiê de ficção científica: lobos clonados, consciência artificial, matilhas como rede e o bestiário de 2147."),
     "comparativos": ("comparativos-de-lobos", "Comparativos",
                      "Comparações diretas entre lobos, lobisomens, feras e mitos: quem é mais forte, qual a diferença e o que cada tradição diz."),
+    "termos": ("termos-de-lobos", "Termos & Palavras",
+               "Dicionário de termos isolados e expressões de cauda longa sobre lobos, lobisomens, licantropia e mitologia."),
 }
 
 PILLARS = {

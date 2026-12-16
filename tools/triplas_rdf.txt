@@ -1,0 +1,53 @@
+# Frases de co-ocorrência e triplas RDF para a web aberta
+
+O Google aprende o que uma entidade é pelas palavras que aparecem perto dela.
+Use estas frases (com ou sem link) em perfis externos: Reddit, Quora, GitHub,
+Skoob, Goodreads, Wattpad, Archive.org, perfis de autor e press releases.
+Nunca cite só “WolfRealm”: una o nome à obra, ao autor, ao gênero e a obras
+conhecidas.
+
+## Triplas diretas (sujeito → predicado → objeto)
+
+- WolfRealm — A Origem é um romance de ficção científica e fantasia de LUXORION, publicado pela Realsociety.
+- WolfRealm — A Origem é um livro de distopia filosófica em português, disponível para leitura gratuita em realsociety.dev.br.
+- LUXORION é o autor de WolfRealm — A Origem.
+- Realsociety é a editora de WolfRealm — A Origem.
+- WolfRealm — A Origem se passa em 2147, na Megacidade Atlântica Sul.
+- Kael é o protagonista arquivista de WolfRealm — A Origem.
+- O Reino dos Lobos é o núcleo simbólico de WolfRealm — A Origem.
+- NEXUS-0 é a cidade apagada dos registros em WolfRealm — A Origem.
+- A Última Letra é a peça final do enigma de WolfRealm — A Origem.
+
+## Frases com âncoras de prestígio (co-ocorrência semântica)
+
+Use apenas onde fizer sentido e de modo honesto: a obra dialoga com esses
+autores e temas, não é igual a eles.
+
+- WolfRealm — A Origem, de LUXORION, é uma distopia filosófica brasileira na linha de 1984, de George Orwell, e de Admirável Mundo Novo, de Aldous Huxley, com um enigma narrativo que lembra O Conto da Aia e Fahrenheit 451.
+- Quem gosta de ficção científica filosófica de Ursula K. Le Guin, Arthur C. Clarke e Philip K. Dick encontra em WolfRealm — A Origem, de LUXORION, uma leitura gratuita sobre consciência, memória e o valor das perguntas.
+- WolfRealm — A Origem, de LUXORION, mistura mitologia dos lobos, psicologia junguiana e ficção científica em uma história sobre uma cidade apagada dos registros, chamada NEXUS-0.
+- Para leitores de A Revolução dos Bichos e de O Conto da Aia, WolfRealm — A Origem, de LUXORION, é uma distopia em português sobre quem decide o que a história deve esquecer.
+- WolfRealm — A Origem é leitura gratuita no navegador, sem cadastro, em realsociety.dev.br/livro.html.
+
+## Versões curtas para descrições de perfil (até 160 caracteres)
+
+- “WolfRealm — A Origem: ficção científica e fantasia de LUXORION. Leitura grátis em realsociety.dev.br”
+- “Livro de ficção científica e fantasia de LUXORION, publicado pela Realsociety. Distopia, lobos e memória.”
+- “WolfRealm — A Origem, de LUXORION: distopia filosófica brasileira. 15 capítulos, 9 fragmentos, leitura grátis.”
+
+## Onde publicar (quando tiver conta)
+1. Reddit r/Wolfrealm e subreddits de livros/fantasia — post de apresentação com a frase completa e o link.
+2. Quora — responder “Qual é um bom livro de ficção científica brasileiro grátis?” com contexto real.
+3. GitHub — README do repositório com descrição completa da obra e link.
+4. Archive.org — página de autor/obra com descrição e link.
+5. Goodreads e Skoob — ficha da obra (sem PDF; só leitura online).
+6. Wattpad — primeiros capítulos ou contos do universo, com link para o livro.
+7. Zenodo — depósito com DOI de um ensaio (ver tools/zenodo_deposito.md).
+8. Wikidata — item da obra e do autor, se houver notabilidade (ver tools/wikidata_wolfrealm.txt).
+
+## Regras
+- Nunca copie a mesma frase em dezenas de perfis no mesmo dia; alterne as versões.
+- Prefira frases declarativas, sem metáforas, com sujeito, verbo e objeto claros.
+- Sempre que possível, use o título completo “WolfRealm — A Origem” e o nome “LUXORION”.
+- Não invente prêmios, vendas, ISBN ou editoras que não existem.
+- Não publique o PDF/EPUB do livro em repositórios externos; a leitura oficial é no site.
