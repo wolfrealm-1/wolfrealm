@@ -29,6 +29,8 @@ HUBS = {
                      "Comparações diretas entre lobos, lobisomens, feras e mitos: quem é mais forte, qual a diferença e o que cada tradição diz."),
     "termos": ("termos-de-lobos", "Termos & Palavras",
                "Dicionário de termos isolados e expressões de cauda longa sobre lobos, lobisomens, licantropia e mitologia."),
+    "perguntas": ("perguntas-de-lobos", "Perguntas & Respostas",
+                  "Respostas para as buscas em forma de pergunta sobre lobos, lobisomens, licantropia, folclore e WolfRealm."),
 }
 
 PILLARS = {

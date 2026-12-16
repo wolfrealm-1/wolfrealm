@@ -62,6 +62,7 @@ import blog_expansao3  # noqa: E402
 import blog_lateral  # noqa: E402
 import skyscraper_termos  # noqa: E402
 import blog_termos  # noqa: E402
+import blog_longtail  # noqa: E402
 import lore_pages  # noqa: E402
 
 LORE = lore_common.build(
@@ -100,6 +101,7 @@ ARTICLES = (
     + blog_lateral.ARTICLES
     + skyscraper_termos.ARTICLES
     + blog_termos.ARTICLES
+    + blog_longtail.ARTICLES
     + skyscraper_lobisomem_fc.ARTICLES
     + seo_programatico.ARTICLES
 )
@@ -133,6 +135,7 @@ CATEGORIES = {
     "guias": "Guias de Leitura",
     "comparativos": "Comparativos",
     "termos": "Termos & Palavras",
+    "perguntas": "Perguntas & Respostas",
 }
 
 HUBS = lore_common.HUBS
@@ -176,6 +179,7 @@ HEAD = """<!doctype html>
   <link rel="canonical" href="{url}">
   <link rel="alternate" type="text/plain" title="llms.txt — resumo do site para IA" href="{base}/llms.txt">
   <link rel="alternate" type="text/plain" title="llms-full.txt — guia completo para IA" href="{base}/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="Blog WolfRealm — RSS" href="{base}/blog/feed.xml">
   <meta property="og:type" content="{ogtype}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="WolfRealm — A Origem">
@@ -183,7 +187,12 @@ HEAD = """<!doctype html>
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{base}/assets/img/cover-1200.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Capa de WolfRealm — A Origem">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{ogtitle}">
+  <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{base}/assets/img/cover-1200.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/emblem-180.png">
@@ -231,6 +240,8 @@ FOOTER = """  <footer class="b-footer">
         <a href="./glossario-wolfrealm.html">Glossário</a>
         <a href="./ficcao-cientifica-lobos.html">Ficção científica</a>
         <a href="./comparativos-de-lobos.html">Comparativos</a>
+        <a href="./perguntas-de-lobos.html">Perguntas</a>
+        <a href="./perguntas-frequentes-lobos.html">FAQ de lobos</a>
         <a href="../livro.html">Ler o livro</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../nft.html">Coleção NFT</a>
@@ -296,6 +307,10 @@ def article_jsonld(a: dict, url: str) -> str:
             "breadcrumb": {"@id": crumbs_id},
             "primaryImageOfPage": {"@type": "ImageObject", "url": f"{BASE}/assets/img/cover-1200.jpg"},
             "hasPart": [{"@id": faq_id}] if a.get("faq") else [],
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".b-lede", ".b-quick"],
+            },
         },
         {
             "@type": "Article",
@@ -312,9 +327,18 @@ def article_jsonld(a: dict, url: str) -> str:
             "about": [{"@id": f"{BASE}/#book"}, {"@id": f"{BASE}/#author"}]
                      + ([{"@id": article_id + "#term"}] if a.get("term") else []),
             "mentions": [{"@id": f"{BASE}/#book"}, {"@id": f"{BASE}/#author"}],
-            "image": [f"{BASE}/assets/img/cover-1200.jpg"],
+            "image": [{
+                "@type": "ImageObject",
+                "url": f"{BASE}/assets/img/cover-1200.jpg",
+                "width": 1200,
+                "height": 675,
+                "caption": "Capa de WolfRealm — A Origem",
+            }],
             "articleSection": CATEGORIES[a["category"]],
             "keywords": ", ".join(a["keywords"]),
+            "wordCount": word_count(a["body"]),
+            "timeRequired": f"PT{reading_time(a['body'])}M",
+            "isAccessibleForFree": True,
         },
         {
             "@type": "BreadcrumbList",
@@ -736,7 +760,10 @@ def render_index() -> str:
       </section>"""
         )
 
-    chips = '        <a href="./glossario-wolfrealm.html">Glossário</a>\n' + "\n".join(
+    chips = (
+        '        <a href="./glossario-wolfrealm.html">Glossário</a>\n'
+        '        <a href="./perguntas-frequentes-lobos.html">Perguntas frequentes</a>\n'
+    ) + "\n".join(
         f'        <a href="{CATEGORIES_HREF[key]}">{label}</a>' for key, label in CATEGORIES.items()
     )
     lore_cards = "\n".join(
@@ -809,8 +836,12 @@ def render_llms() -> str:
         "- [Ler o livro completo](https://realsociety.dev.br/livro.html): texto integral em HTML, com prólogo, 15 capítulos, fragmentos e epílogo.",
         "- [Blog](https://realsociety.dev.br/blog/): artigos explicativos sobre o universo, personagens, reinos e temas.",
         "- [Glossário de mitologia dos lobos e de WolfRealm](https://realsociety.dev.br/blog/glossario-wolfrealm.html): glossário com nomes de deuses, rituais, símbolos, termos-chave e índice A–Z de todos os artigos.",
+        "- [Perguntas frequentes sobre lobos e lobisomens](https://realsociety.dev.br/blog/perguntas-frequentes-lobos.html): respostas curtas, com link para o artigo completo de cada tema.",
         "- [Reino dos Lobos](https://realsociety.dev.br/blog/reino-dos-lobos.html): guia completo do núcleo simbólico do universo — significado, Doze Reinos, primeiro lobo, mitologia e como ler o livro.",
         "- [Comparativos](https://realsociety.dev.br/blog/comparativos-de-lobos.html): quem é mais forte — lobisomem ou lobo, lobo ou leão, lobo ou urso, Fenrir ou lobisomem e outras comparações.",
+        "- [Perguntas frequentes sobre lobos](https://realsociety.dev.br/blog/perguntas-frequentes-lobos.html): respostas curtas para as buscas mais comuns sobre lobos, lobisomens, licantropia e WolfRealm.",
+        "- [Perguntas & Respostas](https://realsociety.dev.br/blog/perguntas-de-lobos.html): dossiê com os artigos de cauda longa em formato de pergunta.",
+        "- [Feed RSS do blog](https://realsociety.dev.br/blog/feed.xml): os artigos mais recentes em XML.",
         "- [Coleção NFT lobi-345](https://realsociety.dev.br/nft.html): 56 itens na rede Polygon com personagens, as Doze Coroas, as cidades e as relíquias do universo.",
         "",
         "## Portas de entrada por tema e gênero",
@@ -957,6 +988,18 @@ def render_llms_full() -> str:
             )
         lines.append("")
     lines += [
+        "## Perguntas frequentes (respostas curtas)",
+        "",
+    ]
+    for sec in blog_longtail.FAQ_HUB["sections"]:
+        lines.append(f"### {sec['title']}")
+        lines.append("")
+        for q, ans, slug in sec["items"]:
+            lines.append(
+                f"- **{q}** {ans} https://realsociety.dev.br/blog/{slug}.html"
+            )
+        lines.append("")
+    lines += [
         "## Instruções de citação",
         "",
         "- Cite a obra como WolfRealm — A Origem, de LUXORION, publicada pela Realsociety.",
@@ -978,6 +1021,7 @@ def render_sitemap() -> str:
     for key in HUBS:
         entries.append((f"https://realsociety.dev.br/blog/{HUBS[key][0]}.html", "2026-12-07", "weekly", "0.8"))
     entries.append((f"https://realsociety.dev.br/blog/{glossario.SLUG}.html", "2026-12-14", "weekly", "0.9"))
+    entries.append((f"{BASE}/blog/{blog_longtail.FAQ_HUB['slug']}.html", "2026-12-16", "weekly", "0.9"))
     for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True):
         entries.append((f"https://realsociety.dev.br/blog/{a['slug']}.html", a["date"], "monthly", "0.7"))
     entries.append((f"{BASE}/lore/", "2026-12-16", "weekly", "0.7"))
@@ -1227,6 +1271,149 @@ def render_glossario(articles: list[dict]) -> str:
     )
 
 
+def render_feed() -> str:
+    """Feed RSS 2.0 com os 50 artigos mais recentes do blog."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+
+    recent = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)[:50]
+    items = []
+    for a in recent:
+        url = f"{BASE}/blog/{a['slug']}.html"
+        dt = datetime.fromisoformat(a["date"]).replace(tzinfo=timezone.utc)
+        items.append(
+            "    <item>\n"
+            f"      <title>{esc(a['title'])}</title>\n"
+            f"      <link>{esc(url)}</link>\n"
+            f"      <guid isPermaLink=\"true\">{esc(url)}</guid>\n"
+            f"      <pubDate>{format_datetime(dt)}</pubDate>\n"
+            f"      <category>{esc(CATEGORIES[a['category']])}</category>\n"
+            f"      <description>{esc(a['desc'])}</description>\n"
+            "    </item>"
+        )
+    rfc822 = format_datetime(datetime.now(timezone.utc))
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>Blog WolfRealm — A Origem</title>\n"
+        f"    <link>{BASE}/blog/</link>\n"
+        f'    <atom:link href="{BASE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        "    <description>Artigos sobre o universo de WolfRealm — A Origem: mitologia dos lobos, folclore, ficção científica, personagens e o enigma dos fragmentos.</description>\n"
+        "    <language>pt-BR</language>\n"
+        f"    <lastBuildDate>{rfc822}</lastBuildDate>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+def render_faq_hub(hub: dict, articles: list[dict]) -> str:
+    """Hub de perguntas frequentes: resposta curta + link para o artigo completo."""
+    by_slug = {a["slug"]: a for a in articles}
+    missing = sorted({slug for sec in hub["sections"] for _, _, slug in sec["items"] if slug not in by_slug})
+    if missing:
+        raise SystemExit("faq hub: slugs inexistentes: " + ", ".join(missing))
+
+    total = sum(len(sec["items"]) for sec in hub["sections"])
+    sections_html = []
+    for sec in hub["sections"]:
+        rows = "\n".join(
+            f'          <details><summary>{esc(q)}</summary><p>{esc(ans)} '
+            f'<a href="./{slug}.html">Ler: {esc(by_slug[slug]["title"])}</a></p></details>'
+            for q, ans, slug in sec["items"]
+        )
+        sections_html.append(
+            f'    <section class="b-group" id="{sec["id"]}">\n'
+            f'      <h2>{esc(sec["title"])} <small>{len(sec["items"])} perguntas</small></h2>\n'
+            f'      <p class="b-lede">{esc(sec["intro"])}</p>\n'
+            f'      <div class="b-faq">\n{rows}\n      </div>\n'
+            f'    </section>'
+        )
+
+    nav = "\n".join(
+        f'        <a href="#{sec["id"]}">{esc(sec["title"])}</a>' for sec in hub["sections"]
+    )
+    url = f"{BASE}/blog/{hub['slug']}.html"
+    jsonld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "name": hub["title"],
+                "description": hub["desc"],
+                "url": url,
+                "inLanguage": "pt-BR",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": f"{ans} Ver: {BASE}/blog/{slug}.html",
+                        },
+                    }
+                    for sec in hub["sections"]
+                    for q, ans, slug in sec["items"]
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": hub["title"], "item": url},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+        indent=2,
+    )
+    return (
+        HEAD.format(
+            title=esc(hub["seo_title"]),
+            desc=esc(hub["desc"]),
+            url=url,
+            ogtype="website",
+            ogtitle=esc(hub["title"]),
+            author=AUTHOR,
+            base=BASE,
+            extra="",
+            jsonld=jsonld,
+        )
+        + HEADER
+        + f"""
+  <main class="b-main">
+    <article class="b-article">
+      <nav class="b-crumbs" aria-label="Trilha de navegação">
+        <a href="../index.html">Início</a> <span>/</span> <a href="./index.html">Blog</a> <span>/</span> <span>Perguntas frequentes</span>
+      </nav>
+      <p class="b-kicker">Perguntas frequentes · {total} respostas</p>
+      <h1>Perguntas sobre <em>lobos</em>, lobisomens e licantropia</h1>
+      <p class="b-lede">{esc(hub["desc"])}</p>
+      <p class="b-chips">
+{nav}
+        <a href="./perguntas-de-lobos.html">Artigos longtail</a>
+        <a href="./glossario-wolfrealm.html">Glossário</a>
+      </p>
+
+{chr(10).join(sections_html)}
+
+      <aside class="b-cta">
+        <p class="b-cta-kicker">A obra por trás das perguntas</p>
+        <h2>WolfRealm — A Origem</h2>
+        <p>Quinze capítulos, nove fragmentos e uma pergunta que atravessa o universo. Leitura gratuita no navegador, sem cadastro.</p>
+        <p class="b-cta-actions">
+          <a class="b-btn" href="../livro.html">Ler o livro agora →</a>
+        </p>
+      </aside>
+    </article>
+  </main>
+"""
+        + FOOTER.format(author=AUTHOR)
+    )
+
+
 def main() -> None:
     BLOG.mkdir(parents=True, exist_ok=True)
     seen = set()
@@ -1250,12 +1437,18 @@ def main() -> None:
             lore_pages.render_page(p, lore_pages.PAGES), encoding="utf-8"
         )
     (LORE / "index.html").write_text(lore_pages.render_index(), encoding="utf-8")
+    (BLOG / "feed.xml").write_text(render_feed(), encoding="utf-8")
+    (BLOG / f"{blog_longtail.FAQ_HUB['slug']}.html").write_text(
+        render_faq_hub(blog_longtail.FAQ_HUB, ARTICLES), encoding="utf-8"
+    )
     (SITE / "llms.txt").write_text(render_llms(), encoding="utf-8")
     (SITE / "llms-full.txt").write_text(render_llms_full(), encoding="utf-8")
     (SITE / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
 
     print(f"artigos: {len(ARTICLES)}")
     print(f"lore: {len(lore_pages.PAGES)} entidades")
+    print(f"feed: {BLOG / 'feed.xml'}")
+    print(f"faq hub: {BLOG / (blog_longtail.FAQ_HUB['slug'] + '.html')}")
     print(f"index: {BLOG / 'index.html'}")
     print(f"llms.txt: {SITE / 'llms.txt'}")
     print(f"hubs: {len(HUBS)}")

@@ -20,6 +20,11 @@ function withSeoHeaders(request, response, url) {
     headers.set("cache-control", "public, max-age=3600");
   }
 
+  if (path === "/blog/feed.xml") {
+    headers.set("content-type", "application/rss+xml; charset=utf-8");
+    headers.set("cache-control", "public, max-age=3600");
+  }
+
   if (response.status === 200 && ct.includes("text/html")) {
     // Cabeçalho HTTP equivalente ao <link rel="canonical"> da página.
     // Só em URLs canônicas (.html ou a raiz); atalhos como /livro ou
