@@ -57,6 +57,7 @@ import blog_wolfrealm_seo  # noqa: E402
 import blog_comparativos  # noqa: E402
 import blog_comparativos2  # noqa: E402
 import skyscraper_lobisomem_fc  # noqa: E402
+import blog_satelites  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
@@ -100,6 +101,12 @@ _WOLF_SEO = {a["slug"]: a for a in blog_wolfrealm_seo.ARTICLES}
 _existing_slugs = {a["slug"] for a in ARTICLES}
 ARTICLES = [_WOLF_SEO.pop(a["slug"], a) for a in ARTICLES]
 ARTICLES += [_WOLF_SEO[s] for s in _WOLF_SEO if s not in _existing_slugs]
+
+# Páginas satélite de marca: sinopse, autor, 9 fragmentos e PDF (sem PDF oficial).
+_SATELITES = {a["slug"]: a for a in blog_satelites.ARTICLES}
+_existing_slugs = {a["slug"] for a in ARTICLES}
+ARTICLES = [_SATELITES.pop(a["slug"], a) for a in ARTICLES]
+ARTICLES += [_SATELITES[s] for s in _SATELITES if s not in _existing_slugs]
 ARTICLES = skyscraper_seo_novo.apply_ctr_fixes(ARTICLES)
 ARTICLES = seo_programatico.apply_quick_answers(ARTICLES)
 
