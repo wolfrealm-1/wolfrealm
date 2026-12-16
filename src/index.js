@@ -22,7 +22,11 @@ function withSeoHeaders(request, response, url) {
 
   if (response.status === 200 && ct.includes("text/html")) {
     // Cabeçalho HTTP equivalente ao <link rel="canonical"> da página.
-    headers.set("Link", `<https://realsociety.dev.br${path}>; rel="canonical"`);
+    // Só em URLs canônicas (.html ou a raiz); atalhos como /livro ou
+    // /lore/nexus-0 usam o canonical que está no próprio HTML.
+    if (path === "/" || path.endsWith(".html")) {
+      headers.set("Link", `<https://realsociety.dev.br${path}>; rel="canonical"`);
+    }
     headers.set("X-Robots-Tag", "index, follow, max-image-preview:large");
   } else if (response.status === 404) {
     headers.set("X-Robots-Tag", "noindex");
