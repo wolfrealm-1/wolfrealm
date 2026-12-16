@@ -11,7 +11,10 @@
     "directory": "./site",
     "binding": "ASSETS",
     "html_handling": "none",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    // Passa todas as requisições pelo Worker para aplicar headers de SEO
+    // (Link canonical e X-Robots-Tag) também nos arquivos .html existentes.
+    "run_worker_first": true
   },
   "observability": {
     "enabled": true
