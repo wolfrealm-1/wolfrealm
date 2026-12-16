@@ -59,6 +59,7 @@ import blog_comparativos2  # noqa: E402
 import skyscraper_lobisomem_fc  # noqa: E402
 import blog_satelites  # noqa: E402
 import blog_expansao3  # noqa: E402
+import blog_lateral  # noqa: E402
 
 LORE = lore_common.build(
     lore_mitologia.ARTICLES + lore_lendas.ARTICLES
@@ -93,6 +94,7 @@ ARTICLES = (
     + blog_comparativos.ARTICLES
     + blog_comparativos2.ARTICLES
     + blog_expansao3.ARTICLES
+    + blog_lateral.ARTICLES
     + skyscraper_lobisomem_fc.ARTICLES
     + seo_programatico.ARTICLES
 )
@@ -431,6 +433,35 @@ def related_for(a: dict) -> list[dict]:
     return (same + others)[:3]
 
 
+def inline_cta(a: dict) -> str:
+    """Boxe de CTA contextual inserido no meio do corpo (SEO lateral)."""
+    variants = [
+        (
+            "E se uma inteligência chamada NEXUS-0 decidisse quais cidades existiram? "
+            "Descubra essa história gratuita em <strong>WolfRealm — A Origem</strong>.",
+            "Ler WolfRealm grátis →",
+        ),
+        (
+            "E se uma pergunta tivesse sido apagada da história da humanidade? "
+            "Kael, um arquivista, encontra o rastro dela em <strong>WolfRealm — A Origem</strong>.",
+            "Começar a ler grátis →",
+        ),
+        (
+            "Nove fragmentos. Uma palavra de onze letras. Uma porta que falta. "
+            "Leia <strong>WolfRealm — A Origem</strong> e resolva o enigma.",
+            "Abrir o livro grátis →",
+        ),
+    ]
+    text, btn = variants[sum(ord(c) for c in a["slug"]) % len(variants)]
+    return (
+        '<aside class="b-cta-inline">'
+        '<p class="b-cta-kicker">Do universo de WolfRealm</p>'
+        f"<p>{text}</p>"
+        '<p class="b-cta-actions"><a class="b-btn" href="../livro.html">'
+        f"{btn}</a></p></aside>"
+    )
+
+
 def render_article(a: dict) -> str:
     url = f"{BASE}/blog/{a['slug']}.html"
     body_blocks = list(a["body"])
@@ -466,6 +497,8 @@ def render_article(a: dict) -> str:
             '<figcaption>Arte do universo de WolfRealm — A Origem.</figcaption></figure>'
         )
         body_blocks.insert(1, fig)
+    if len(body_blocks) >= 6 and not any("b-cta-inline" in b for b in body_blocks):
+        body_blocks.insert(len(body_blocks) // 2, inline_cta(a))
     body = "\n".join("      " + block for block in body_blocks)
     quick_html = ""
     if a.get("quick_answer"):
